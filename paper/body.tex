@@ -71,7 +71,7 @@ Beijing & GeoLife & GPS & Tiananmen Square & 177 (88) & 9867 (4318) \\
 
 \subsection{Priors}
 
-Three model families wrote the priors through their APIs at temperature 1: Claude Sonnet 5.5, Gemini 3.8 Flash (the newest Gemini model available on the account's tier, picked automatically by the script) and DeepSeek (model returned as \texttt{deepseek-flash}). Per family and city there are three independent named priors and one hidden-name prior, whose prompt does not name the city and asks for cells of a $120 \times 120$ grid of 500 m with unknown orientation. Of the 300 planned calls, 299 returned complete answers (one secondary Gemini call is missing). The primary prior is the union of the three families' first named prior: 568 to 618 days per city after dropping lines that do not parse or leave the box.
+Three model families wrote the priors through their APIs at temperature 1: Claude Sonnet 5.5, Gemini 3.8 Flash (the newest Gemini model available on the account's tier, picked automatically by the script) and DeepSeek (model returned as \texttt{deepseek-flash}). Per family and city there are three independent named priors and one hidden-name prior, whose prompt does not name the city and asks for cells of a $120 \times 120$ grid of 500 m with unknown orientation. All 300 planned calls returned complete answers (one Gemini call was repeated after a quota stop). The primary prior is the union of the three families' first named prior: 568 to 618 days per city after dropping lines that do not parse or leave the box.
 
 \subsection{Baselines and Equal Assumptions}
 
