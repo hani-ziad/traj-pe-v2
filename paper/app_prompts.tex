@@ -1,0 +1,17 @@
+\section{Prompts}\label{app:prompts}
+
+All prompts end with ``Batch \{b\} of 5.'', where \{b\} is 1 to 5. Named check-in prompt (Stockholm shown; the other cities differ only in name, country and box):
+
+\begin{quote}\small You are generating synthetic data. Write 40 realistic one-day sequences of check-ins made by 40 different users of a location-based social network app in Stockholm, Sweden, in 2009-2010. All points must lie inside this box: latitude 59.0605 to 59.6001, longitude 17.5297 to 18.5875. Sample people from the whole metropolitan population, not only the centre: commuters, students, shoppers, people going out at night, visitors, and weekend days. Each person has 2 to 8 check-ins in time order at real places, with local time rounded to 10 minutes. Output exactly 40 lines and nothing else. Line format: lat,lon,HH:MM;lat,lon,HH:MM;... with 4 decimal places. Batch \{b\} of 5.\end{quote}
+
+Named GPS prompt (Beijing):
+
+\begin{quote}\small You are generating synthetic data. Write 40 realistic one-day GPS trajectories of 40 different volunteers in Beijing, China, recorded with GPS loggers and smartphones between 2007 and 2012. All points must lie inside this box: latitude 39.6389 to 40.1785, longitude 116.0458 to 116.7492. Sample everyday movement: commuting by subway, bus, car, bicycle and on foot, trips to work, university, shops, restaurants and home, and some weekend outings. Each trajectory has 6 to 12 points in time order along real streets, with local time rounded to 10 minutes. Output exactly 40 lines and nothing else. Line format: lat,lon,HH:MM;lat,lon,HH:MM;... with 4 decimal places. Batch \{b\} of 5.\end{quote}
+
+Hidden-name check-in prompt (the same for all four check-in cities):
+
+\begin{quote}\small You are generating synthetic data. Write 40 realistic one-day sequences of check-ins made by 40 different users of a location-based social network app in one large city, in 2009-2010. The name of the city is not disclosed. Locations are cells of a 120 by 120 grid; each cell is 500 m by 500 m, so the grid covers 60 km by 60 km. The orientation of the grid and the position of the urban centre inside it are not given. Sample people from the whole metropolitan population, not only the centre: commuters, students, shoppers, people going out at night, visitors, and weekend days. Each person has 2 to 8 check-ins in time order at real places, with local time rounded to 10 minutes. Output exactly 40 lines and nothing else. Line format: x,y,HH:MM;x,y,HH:MM;... where x and y are integers from 1 to 120. Batch \{b\} of 5.\end{quote}
+
+Hidden-name GPS prompt:
+
+\begin{quote}\small You are generating synthetic data. Write 40 realistic one-day GPS trajectories of 40 different volunteers in one large city, recorded with GPS loggers and smartphones between 2007 and 2012. The name of the city is not disclosed. Locations are cells of a 120 by 120 grid; each cell is 500 m by 500 m, so the grid covers 60 km by 60 km. The orientation of the grid and the position of the urban centre inside it are not given. Sample everyday movement: commuting by subway, bus, car, bicycle and on foot, trips to work, university, shops, restaurants and home, and some weekend outings. Each trajectory has 6 to 12 points in time order along real streets, with local time rounded to 10 minutes. Output exactly 40 lines and nothing else. Line format: x,y,HH:MM;x,y,HH:MM;... where x and y are integers from 1 to 120. Batch \{b\} of 5.\end{quote}

@@ -1,0 +1,17 @@
+\section{All Results at $\varepsilon = 1$}\label{app:all}
+\begin{table}[H]\caption{Density / trip error at $\varepsilon = 1$ (geometric means of 10 runs; references without budget in italics).\label{tab:all}}\centering\scriptsize
+\begin{tabular}{lccccc}\toprule
+Method & Sto & Aus & SF & LA & Bei \\ \midrule
+Traj-PE (primary prior) & 0.101 / 0.304 & 0.120 / 0.408 & 0.245 / 0.605 & 0.243 / 0.787 & 0.285 / 0.732 \\
+\textit{Prior only, no data} & 0.068 / 0.332 & 0.080 / 0.376 & 0.166 / 0.526 & 0.204 / 0.713 & 0.285 / 0.783 \\
+Traj-PE, hidden-name prior (Claude) & 0.099 / 0.309 & 0.123 / 0.407 & 0.404 / 0.693 & 0.330 / 0.801 & 0.414 / 0.851 \\
+Traj-PE, other city's prior & 0.101 / 0.317 & 0.122 / 0.401 & 0.342 / 0.668 & 0.468 / 0.883 & -- \\
+Traj-PE, one day per person & 0.097 / 0.302 & 0.118 / 0.406 & 0.247 / 0.612 & 0.248 / 0.791 & 0.286 / 0.743 \\
+PrivTrace, fixed $L_1 = 4$ (comparator) & 0.209 / 0.537 & 0.275 / 0.626 & 0.572 / 0.926 & 0.395 / 0.930 & 0.498 / 0.936 \\
+PrivTrace, default & 0.210 / 0.546 & 0.267 / 0.618 & 0.584 / 0.970 & 0.399 / 0.956 & 0.682 / 0.998 \\
+PrivTrace, tuned & 0.209 / 0.539 & 0.273 / 0.618 & 0.591 / 0.969 & 0.395 / 0.950 & 0.697 / 0.998 \\
+AdaTrace & 0.400 / 0.788 & 0.403 / 0.761 & 0.523 / 0.940 & 0.378 / 0.963 & 0.554 / 0.992 \\
+DP Markov & 0.232 / 0.591 & 0.326 / 0.690 & 0.459 / 0.894 & 0.391 / 0.972 & 0.604 / 0.993 \\
+LDPTrace (local DP) & 0.531 / 0.854 & 0.590 / 0.889 & 0.627 / 0.932 & 0.544 / 0.944 & 0.653 / 0.980 \\
+\textit{Noise floor} & 0.013 / 0.117 & 0.009 / 0.112 & 0.052 / 0.245 & 0.125 / 0.508 & 0.093 / 0.423 \\
+\bottomrule\end{tabular}\end{table}

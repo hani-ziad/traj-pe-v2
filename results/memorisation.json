@@ -5,6 +5,12 @@
   "ratio": 5.291646469542735,
   "flag": true
  },
+ "stockholm|gemini": {
+  "share_50m": 0.8088077336197637,
+  "shifted_share_50m": 0.153771862756198,
+  "ratio": 5.2597901795734305,
+  "flag": true
+ },
  "stockholm|deepseek": {
   "share_50m": 0.4406392694063927,
   "shifted_share_50m": 0.15736862127985543,
@@ -15,6 +21,12 @@
   "share_50m": 0.529192546583851,
   "shifted_share_50m": 0.0887981111631056,
   "ratio": 5.959502287293282,
+  "flag": true
+ },
+ "austin|gemini": {
+  "share_50m": 0.49823321554770317,
+  "shifted_share_50m": 0.08613223092887702,
+  "ratio": 5.784515391910784,
   "flag": true
  },
  "austin|deepseek": {
@@ -29,6 +41,12 @@
   "ratio": 19.04162551522716,
   "flag": true
  },
+ "sf|gemini": {
+  "share_50m": 0.5545454545454546,
+  "shifted_share_50m": 0.038377828323240236,
+  "ratio": 14.449630913837867,
+  "flag": true
+ },
  "sf|deepseek": {
   "share_50m": 0.5073099415204678,
   "shifted_share_50m": 0.027808211911678923,
@@ -39,6 +57,12 @@
   "share_50m": 0.49653259361997226,
   "shifted_share_50m": 0.023831177754314026,
   "ratio": 20.835419832747785,
+  "flag": true
+ },
+ "la|gemini": {
+  "share_50m": 0.3808948004836759,
+  "shifted_share_50m": 0.02811989088207105,
+  "ratio": 13.545386860890362,
   "flag": true
  },
  "la|deepseek": {
