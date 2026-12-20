@@ -10,11 +10,15 @@ group, EPS = sys.argv[1], [float(e) for e in sys.argv[2:]]
 OUT = f"/home/claude/traj-pe-v2/results/baselines_{group}.json"
 res = json.load(open(OUT)) if os.path.exists(OUT) else {}
 def save(): json.dump(res, open(OUT + ".tmp", "w")); os.replace(OUT + ".tmp", OUT)
-METHODS = {"pt": ["PrivTrace_fixedL1", "PrivTrace_default", "PrivTrace_tuned"], "other": ["AdaTrace", "DPMarkov", "LDPTrace"]}[group]
+SPLIT = int(group[5:]) if group.startswith("split") else None      # splitK: comparator only, person split seed 20261221 + K (exploratory)
+METHODS = {"pt": ["PrivTrace_fixedL1", "PrivTrace_default", "PrivTrace_tuned"], "other": ["AdaTrace", "DPMarkov", "LDPTrace"]}.get(group, ["PrivTrace_fixedL1"])
 for e in EPS:
     for s in range(10):
         for ds in DSETS:
             d = pickle.load(open(f"{DATA}/{ds}.pkl", "rb"))
+            if SPLIT is not None:
+                ppl = sorted(set(d["uid"])); g2 = np.random.default_rng(20261221 + SPLIT)
+                pv = set(np.array(ppl)[g2.permutation(len(ppl))[: len(ppl) // 2]].tolist()); d["split"] = ["private" if u in pv else "reference" for u in d["uid"]]
             P = [t for t, sp in zip(d["trajs"], d["split"]) if sp == "private"]; U = [u for u, sp in zip(d["uid"], d["split"]) if sp == "private"]
             R = [t for t, sp in zip(d["trajs"], d["split"]) if sp == "reference"]
             one = B.one_day_per_person(P, U, np.random.default_rng(20261221 + s)); n_people = len(one)

@@ -19,7 +19,8 @@ for ds in ["stockholm", "austin", "sf", "la", "beijing"]:
     R = [t for t, sp in zip(d["trajs"], d["split"]) if sp == "reference"]
     pts = np.concatenate([t[:, :2] for t in R]); owner = np.repeat(np.arange(len(R)), [len(t) for t in R]); tree = cKDTree(pts)
     for fam in ("claude", "gemini", "deepseek"):
-        try: T, _ = PR.load(fam, ds, "named", 1)
+      for rep in (1, 2, 3):
+        try: T, _ = PR.load(fam, ds, "named", rep)
         except FileNotFoundError: continue
         share, n = copied(T, tree, owner); g = np.random.default_rng(20261221); sh = []
         for _ in range(20):
@@ -31,6 +32,6 @@ for ds in ["stockholm", "austin", "sf", "la", "beijing"]:
         Pp = np.concatenate([t[:, :2] for t, sp in zip(d["trajs"], d["split"]) if sp == "private"]); pc = []
         for _ in range(20):
             S = [np.c_[Pp[g.integers(len(Pp), size=len(t))], t[:, 2]] for t in T]; pc.append(copied(S, tree, owner)[0])
-        out[f"{ds}|{fam}"] = {"share_day_match": share, "shifted": float(np.mean(sh)), "popularity_control": float(np.mean(pc)), "n_prior_trajs": n}
-        print(ds, fam, out[f"{ds}|{fam}"], flush=True)
+        out[f"{ds}|{fam}|rep{rep}"] = {"share_day_match": share, "shifted": float(np.mean(sh)), "popularity_control": float(np.mean(pc)), "n_prior_trajs": n}
+        print(ds, fam, out[f"{ds}|{fam}|rep{rep}"], flush=True)
 json.dump(out, open("/home/claude/traj-pe-v2/results/memorisation_seq.json", "w"), indent=1)
