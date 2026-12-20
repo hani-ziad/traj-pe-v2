@@ -1,0 +1,12 @@
+{
+ "claimed": 1.0,
+ "n_persons": 2500,
+ "runs_per_arm": 3000,
+ "evaluation_runs": 1500,
+ "threshold": 2.7154958624221757,
+ "tp": 224,
+ "fp": 169,
+ "lower_bound_95": 0.01444796456311156,
+ "m_min": 230,
+ "m_max": 264
+}

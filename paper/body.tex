@@ -138,7 +138,7 @@ The plan compares the share of prior points within 50 m of a point of the refere
 
 \subsection{Empirical Audit}
 
-AUDITTEXT
+We audited the frozen mechanism end to end, including the size step, all vote rounds and the hour calibration, at a size where the candidate count follows $\hat{n}$. The neighbouring datasets are 2500 people from the Austin private half, with all their days and weights $1/k_u$, without and with one extra person whose two days are planted in a corner of the box (weights $1/2$ each). The attacker sees every noisy vote count before thresholding, the released $\hat{n}$ and the noisy hour histogram, and sums the log-likelihood-ratio statistics of all three. The decision threshold is chosen on the first half of the runs and a 95\% Clopper--Pearson bound on the second half gives the lower bound on $\varepsilon$ \cite{jagielski2020auditing,nasr2021adversary}. With 3000 runs per dataset (1500 for the bound; $m$ varied from 230 to 264) the attacker had 224 true and 169 false positives, which gives a lower bound of 0.01 for a claimed $\varepsilon = 1$. A bound below the claim finds no violation; at this size the planted person is diluted among 2500 others, so the audit is weak and does not confirm the claim. The unit tests (Section~\ref{sec:method}) check the code paths directly.
 
 \subsection{Baselines That Could Not Be Run}\label{sec:notrun}
 
