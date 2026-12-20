@@ -1,0 +1,68 @@
+{
+ "stockholm|claude": {
+  "share_50m": 0.7806912991656734,
+  "shifted_share_50m": 0.14753277711561386,
+  "ratio": 5.291646469542735,
+  "flag": true
+ },
+ "stockholm|deepseek": {
+  "share_50m": 0.4406392694063927,
+  "shifted_share_50m": 0.15736862127985543,
+  "ratio": 2.800045306508626,
+  "flag": true
+ },
+ "austin|claude": {
+  "share_50m": 0.529192546583851,
+  "shifted_share_50m": 0.0887981111631056,
+  "ratio": 5.959502287293282,
+  "flag": true
+ },
+ "austin|deepseek": {
+  "share_50m": 0.483739837398374,
+  "shifted_share_50m": 0.0792823749516717,
+  "ratio": 6.10148015486731,
+  "flag": true
+ },
+ "sf|claude": {
+  "share_50m": 0.6311166875784191,
+  "shifted_share_50m": 0.033144055221216766,
+  "ratio": 19.04162551522716,
+  "flag": true
+ },
+ "sf|deepseek": {
+  "share_50m": 0.5073099415204678,
+  "shifted_share_50m": 0.027808211911678923,
+  "ratio": 18.24317015174238,
+  "flag": true
+ },
+ "la|claude": {
+  "share_50m": 0.49653259361997226,
+  "shifted_share_50m": 0.023831177754314026,
+  "ratio": 20.835419832747785,
+  "flag": true
+ },
+ "la|deepseek": {
+  "share_50m": 0.12910798122065728,
+  "shifted_share_50m": 0.021993777905043782,
+  "ratio": 5.87020482693195,
+  "flag": true
+ },
+ "beijing|claude": {
+  "share_50m": 0.2903846153846154,
+  "shifted_share_50m": 0.1622798103649611,
+  "ratio": 1.789406918405632,
+  "flag": false
+ },
+ "beijing|gemini": {
+  "share_50m": 0.24861111111111112,
+  "shifted_share_50m": 0.14960131536140012,
+  "ratio": 1.6618243663869372,
+  "flag": false
+ },
+ "beijing|deepseek": {
+  "share_50m": 0.12594458438287154,
+  "shifted_share_50m": 0.09517856038051546,
+  "ratio": 1.3232453178463326,
+  "flag": false
+ }
+}

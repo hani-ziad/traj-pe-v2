@@ -13,5 +13,27 @@ Put the three files, unchanged, in one folder (`data/raw/`).
 1. Set keys in the terminal only: `set TRAJPE_GEMINI=...`, `set TRAJPE_DEEPSEEK=...`, optionally `set TRAJPE_KEY=...` (Claude). Never paste keys into files or chats.
 2. `python prior_scripts/v2_priors.py` in an empty folder. It writes `prior_<family>_<city>_<variant>_rep<r>.txt` and `run_log_v2.jsonl`; rerun it until it says Done.
 
-## 4. Next steps
-Data preparation, the method, baselines and the analysis are added below as they are built, each with the exact command.
+## 4. Prepare the five datasets (plan section 3)
+`python3 -I scripts/prep_data.py data/raw data/` writes `beijing.pkl`, `stockholm.pkl`, `austin.pkl`, `sf.pkl`, `la.pkl`
+(trajectories in km from the box centre with local hours, person ids, and the fixed 50/50 person split).
+Sizes we got: Stockholm 8,206 people / 71,984 days; Austin 6,301 / 66,929; SF 1,774 / 14,062; LA 1,618 / 15,323; Beijing 177 / 9,867.
+
+## 5. Check the code before touching held-out results
+1. `python3 src/test_privacy.py` must print ALL TESTS PASSED.
+2. `python3 scripts/equivalence_v1.py` (needs the v1 repository and data) must print PASS=True.
+
+## 6. Baselines (plan section 6)
+Install the third-party code (PrivTrace, AdaTrace, LDPTrace) as described in `src/baselines.py`, copy
+`baselines/privtrace_run_v2.py` into the PrivTrace folder as `run_v2.py` and `baselines/ldptrace_run_seeded.py` into
+LDPTrace's `code/` as `run_seeded.py`. Then, in two terminals (never two PrivTrace jobs at once):
+`python3 scripts/run_baselines.py pt 1 0.5 2 4` and `python3 scripts/run_baselines.py other 1 0.5 2 4`.
+
+## 7. Traj-PE
+Copy the prior files into `priors/`. `python3 scripts/run_trajpe.py primary 1 0.5 2 4` is the confirmatory arm.
+Secondary arms: `fam:<claude|gemini|deepseek>:<1|2|3>`, `hidden:<family>`, `swap`, `prioronly`, `floor`.
+
+## 8. Confirmatory analysis
+`python3 scripts/analyze_primary.py` prints the 10 tests, Holm-adjusted p-values and whether H1 and H2 are supported.
+
+## 9. Leakage checks
+`python3 scripts/memorisation.py` (pre-registered) and `python3 scripts/memorisation_seq.py` (exploratory follow-up).
