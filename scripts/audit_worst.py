@@ -2,9 +2,9 @@
 Neighbours: 2500 identical copies of one ordinary Austin day (far from the canary) without / with ONE extra person who
 has ONE day of 12 points packed into one hour, placed exactly on a candidate of the prior (weight 1). The attacker sees
 every noisy vote count before thresholding, n_hat and the noisy hour histogram (white box), as in scripts/audit.py.
-'bug' = positive control: the vote noise is halved (sigma / 2), which breaks the eps = 1 claim; the audit should then
-report a lower bound above 1. Threshold on the first half of the runs, 95% Clopper-Pearson bound on the second half.
-usage: python3 scripts/audit_worst.py N MODE PART (MODE ok|bug; PART 0/1);  python3 scripts/audit_worst.py merge MODE"""
+'bug' / 'bug10' = positive controls: the vote noise is divided by 2 or by 10, which breaks the eps = 1 claim; a
+powerful enough audit reports a lower bound above 1. Threshold on the first half of the runs, 95% Clopper-Pearson bound on the second half.
+usage: python3 scripts/audit_worst.py N MODE PART (MODE ok|bug|bug10; PART 0/1);  python3 scripts/audit_worst.py merge MODE"""
 import sys, os, json, pickle, numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 import trajpe as TP, priors as PR
@@ -35,7 +35,8 @@ def hours_hist(T, w):
     for t, wi in zip(T, w): np.add.at(h, (t[:12, 2] % 24).astype(int), wi)
     return h
 def trial(has, seed, mode):
-    TP.sigma_for = (lambda e, dl=TP.DELTA, T=5: _sig(e, dl, T) / 2) if mode == "bug" else _sig
+    f = {"bug": 2, "bug10": 10}.get(mode, 1)
+    TP.sigma_for = (lambda e, dl=TP.DELTA, T=5: _sig(e, dl, T) / f) if f > 1 else _sig
     g = np.random.default_rng(seed); priv = [base_day] * N_BASE; uid = list(range(N_BASE))
     h0 = hours_hist(priv, [1.0] * N_BASE); h1 = h0 + hours_hist([can], [1.0])
     if has: priv = priv + [can]; uid = uid + ["CANARY"]

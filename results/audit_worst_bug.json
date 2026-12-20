@@ -1,0 +1,10 @@
+{
+ "mode": "bug",
+ "claimed": 1.0,
+ "runs_per_arm": 2000,
+ "evaluation_runs": 1000,
+ "threshold": 3.794259514882983,
+ "tp": 120,
+ "fp": 61,
+ "lower_bound_95": 0.25758836420544057
+}
