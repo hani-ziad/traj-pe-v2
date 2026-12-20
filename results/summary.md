@@ -1,0 +1,114 @@
+# Results summary (geometric means of 10 runs; errors lower is better)
+
+
+## eps1  (density / trip)
+
+| method | stockholm | austin | sf | la | beijing |
+|---|---|---|---|---|---|
+| AdaTrace | 0.400 / 0.788 (10) | 0.403 / 0.761 (10) | 0.523 / 0.940 (10) | 0.378 / 0.963 (10) | 0.554 / 0.992 (10) |
+| DPMarkov | 0.232 / 0.591 (10) | 0.326 / 0.690 (10) | 0.459 / 0.894 (10) | 0.391 / 0.972 (10) | 0.604 / 0.993 (10) |
+| LDPTrace | 0.531 / 0.854 (10) | 0.590 / 0.889 (10) | 0.627 / 0.932 (10) | 0.544 / 0.944 (10) | 0.653 / 0.980 (10) |
+| PrivTrace_default | 0.210 / 0.546 (10) | 0.267 / 0.618 (10) | 0.584 / 0.970 (10) | 0.399 / 0.956 (10) | 0.682 / 0.998 (10) |
+| PrivTrace_fixedL1 | 0.209 / 0.537 (10) | 0.275 / 0.626 (10) | 0.572 / 0.926 (10) | 0.395 / 0.930 (10) | 0.498 / 0.936 (10) |
+| PrivTrace_tuned | 0.209 / 0.539 (10) | 0.273 / 0.618 (10) | 0.591 / 0.969 (10) | 0.395 / 0.950 (10) | 0.697 / 0.998 (10) |
+| TrajPE:fam_claude_1 | 0.100 / 0.308 (10) | 0.117 / 0.400 (10) | 0.264 / 0.656 (10) | 0.261 / 0.837 (10) | 0.246 / 0.760 (10) |
+| TrajPE:fam_claude_2 | 0.100 / 0.309 (10) | 0.118 / 0.414 (10) | 0.278 / 0.655 (10) | 0.246 / 0.831 (10) | 0.272 / 0.761 (10) |
+| TrajPE:fam_claude_3 | 0.104 / 0.313 (10) | 0.118 / 0.398 (10) | 0.259 / 0.668 (10) | 0.244 / 0.821 (10) | 0.248 / 0.742 (10) |
+| TrajPE:fam_deepseek_1 | 0.102 / 0.306 (10) | 0.119 / 0.399 (10) | 0.242 / 0.602 (10) | 0.289 / 0.764 (10) | 0.322 / 0.803 (10) |
+| TrajPE:fam_deepseek_2 | 0.100 / 0.310 (10) | 0.123 / 0.405 (10) | 0.248 / 0.594 (10) | 0.293 / 0.731 (10) | 0.377 / 0.864 (10) |
+| TrajPE:fam_deepseek_3 | 0.103 / 0.320 (10) | 0.122 / 0.398 (10) | 0.250 / 0.585 (10) | 0.288 / 0.751 (10) | 0.329 / 0.826 (10) |
+| TrajPE:fam_gemini_1 | 0.100 / 0.317 (10) | 0.113 / 0.408 (10) | 0.265 / 0.624 (10) | 0.228 / 0.808 (10) | 0.245 / 0.703 (10) |
+| TrajPE:hidden_claude | 0.099 / 0.309 (10) | 0.123 / 0.407 (10) | 0.404 / 0.693 (10) | 0.330 / 0.801 (10) | 0.414 / 0.851 (10) |
+| TrajPE:hidden_deepseek | 0.104 / 0.330 (10) | 0.127 / 0.422 (10) | 0.385 / 0.718 (10) | 0.363 / 0.773 (10) | 0.402 / 0.819 (10) |
+| TrajPE:hidden_gemini | 0.103 / 0.316 (9) | 0.123 / 0.412 (9) | 0.406 / 0.678 (9) | 0.358 / 0.770 (9) | 0.444 / 0.818 (9) |
+| TrajPE:primary | 0.101 / 0.304 (10) | 0.120 / 0.408 (10) | 0.245 / 0.605 (10) | 0.243 / 0.787 (10) | 0.285 / 0.732 (10) |
+| TrajPE:swap | 0.101 / 0.317 (10) | 0.122 / 0.401 (10) | 0.342 / 0.668 (10) | 0.468 / 0.883 (10) |  |
+
+## eps0.5  (density / trip)
+
+| method | stockholm | austin | sf | la | beijing |
+|---|---|---|---|---|---|
+| AdaTrace | 0.439 / 0.816 (10) | 0.466 / 0.815 (10) | 0.552 / 0.961 (10) | 0.392 / 0.974 (10) | 0.561 / 0.995 (10) |
+| DPMarkov | 0.266 / 0.648 (10) | 0.366 / 0.739 (10) | 0.524 / 0.939 (10) | 0.433 / 0.984 (10) | 0.637 / 0.996 (10) |
+| LDPTrace | 0.579 / 0.878 (10) | 0.629 / 0.922 (10) | 0.665 / 0.947 (10) | 0.590 / 0.955 (10) | 0.704 / 0.994 (10) |
+| PrivTrace_default | 0.224 / 0.548 (4) | 0.280 / 0.626 (3) | 0.576 / 0.962 (3) | 0.408 / 0.958 (3) | 0.660 / 0.994 (3) |
+| PrivTrace_fixedL1 | 0.209 / 0.543 (4) | 0.305 / 0.648 (3) | 0.609 / 0.934 (3) | 0.428 / 0.927 (3) | 0.592 / 0.951 (3) |
+| PrivTrace_tuned | 0.218 / 0.542 (4) | 0.269 / 0.631 (3) | 0.613 / 0.975 (3) | 0.410 / 0.956 (3) | 0.709 / 0.998 (3) |
+
+## eps2  (density / trip)
+
+| method | stockholm | austin | sf | la | beijing |
+|---|---|---|---|---|---|
+| AdaTrace | 0.360 / 0.751 (10) | 0.383 / 0.760 (10) | 0.503 / 0.929 (10) | 0.358 / 0.947 (10) | 0.527 / 0.987 (10) |
+| DPMarkov | 0.206 / 0.556 (10) | 0.295 / 0.652 (10) | 0.408 / 0.852 (10) | 0.360 / 0.956 (10) | 0.560 / 0.981 (10) |
+| LDPTrace | 0.473 / 0.821 (10) | 0.541 / 0.865 (10) | 0.572 / 0.924 (10) | 0.464 / 0.934 (10) | 0.604 / 0.959 (10) |
+
+## eps4  (density / trip)
+
+| method | stockholm | austin | sf | la | beijing |
+|---|---|---|---|---|---|
+| AdaTrace | 0.350 / 0.738 (10) | 0.373 / 0.753 (10) | 0.481 / 0.909 (10) | 0.340 / 0.935 (10) | 0.475 / 0.979 (10) |
+| DPMarkov | 0.189 / 0.532 (10) | 0.267 / 0.615 (10) | 0.375 / 0.808 (10) | 0.332 / 0.948 (10) | 0.494 / 0.963 (10) |
+| LDPTrace | 0.443 / 0.797 (10) | 0.498 / 0.817 (10) | 0.547 / 0.912 (10) | 0.439 / 0.940 (10) | 0.554 / 0.972 (10) |
+
+## eps0  (density / trip)
+
+| method | stockholm | austin | sf | la | beijing |
+|---|---|---|---|---|---|
+| TrajPE:floor | 0.013 / 0.117 (10) | 0.009 / 0.112 (10) | 0.052 / 0.245 (10) | 0.125 / 0.508 (10) | 0.093 / 0.423 (10) |
+| TrajPE:prioronly | 0.068 / 0.332 (10) | 0.080 / 0.376 (10) | 0.166 / 0.526 (10) | 0.204 / 0.713 (10) | 0.285 / 0.783 (10) |
+
+## Secondary family (eps 1, Traj-PE vs PrivTrace fixed L1, two-sided, Holm over 50 tests)
+
+Significant: 44; Traj-PE better in 38, PrivTrace better in 6.
+
+- austin density40_jsd: better TrajPE, Holm p 1.7e-18
+- austin density_shift_jsd: better TrajPE, Holm p 5.6e-16
+- austin diameter_jsd: better TrajPE, Holm p 1.8e-06
+- austin freqpat_f1_higher_better: better TrajPE, Holm p 1.5e-10
+- austin length_jsd: better TrajPE, Holm p 0.01
+- austin nextcell_top5_higher_better: better TrajPE, Holm p 3.9e-13
+- austin npoints_jsd: better PrivTrace, Holm p 3.8e-07
+- austin range_err: better TrajPE, Holm p 5.1e-07
+- austin rare_recall_higher_better: better PrivTrace, Holm p 2.5e-06
+- austin transition_jsd: better TrajPE, Holm p 3.4e-14
+- beijing density40_jsd: better TrajPE, Holm p 7.8e-08
+- beijing density_shift_jsd: better TrajPE, Holm p 2.7e-06
+- beijing diameter_jsd: better PrivTrace, Holm p 1
+- beijing freqpat_f1_higher_better: better TrajPE, Holm p 7.4e-09
+- beijing length_jsd: better TrajPE, Holm p 1
+- beijing nextcell_top5_higher_better: better TrajPE, Holm p 1.5e-10
+- beijing npoints_jsd: better TrajPE, Holm p 0.017
+- beijing range_err: better TrajPE, Holm p 0.042
+- beijing rare_recall_higher_better: better PrivTrace, Holm p 0.22
+- beijing transition_jsd: better TrajPE, Holm p 5.3e-14
+- la density40_jsd: better TrajPE, Holm p 1.6e-10
+- la density_shift_jsd: better TrajPE, Holm p 7.4e-09
+- la diameter_jsd: better TrajPE, Holm p 1
+- la freqpat_f1_higher_better: better TrajPE, Holm p 1.4e-10
+- la length_jsd: better TrajPE, Holm p 0.044
+- la nextcell_top5_higher_better: better TrajPE, Holm p 2.1e-10
+- la npoints_jsd: better PrivTrace, Holm p 0.016
+- la range_err: better TrajPE, Holm p 1e-07
+- la rare_recall_higher_better: better TrajPE, Holm p 0.44
+- la transition_jsd: better TrajPE, Holm p 1.4e-11
+- sf density40_jsd: better TrajPE, Holm p 9.5e-18
+- sf density_shift_jsd: better TrajPE, Holm p 2.1e-17
+- sf diameter_jsd: better TrajPE, Holm p 7.1e-06
+- sf freqpat_f1_higher_better: better TrajPE, Holm p 2.6e-12
+- sf length_jsd: better TrajPE, Holm p 0.0021
+- sf nextcell_top5_higher_better: better TrajPE, Holm p 5.9e-15
+- sf npoints_jsd: better PrivTrace, Holm p 5.9e-05
+- sf range_err: better TrajPE, Holm p 1.4e-10
+- sf rare_recall_higher_better: better PrivTrace, Holm p 1
+- sf transition_jsd: better TrajPE, Holm p 1.1e-11
+- stockholm density40_jsd: better TrajPE, Holm p 1.1e-17
+- stockholm density_shift_jsd: better TrajPE, Holm p 7.7e-14
+- stockholm diameter_jsd: better TrajPE, Holm p 7.8e-07
+- stockholm freqpat_f1_higher_better: better TrajPE, Holm p 6.8e-11
+- stockholm length_jsd: better TrajPE, Holm p 0.00095
+- stockholm nextcell_top5_higher_better: better TrajPE, Holm p 1.8e-10
+- stockholm npoints_jsd: better PrivTrace, Holm p 1.8e-06
+- stockholm range_err: better TrajPE, Holm p 7.9e-07
+- stockholm rare_recall_higher_better: better PrivTrace, Holm p 2.2e-07
+- stockholm transition_jsd: better TrajPE, Holm p 8.2e-16

@@ -38,7 +38,7 @@ def privtrace(inp, eps, n_out, config):
     write(inp, f"{PT}/datasets/v2_in.dat")
     r = subprocess.run([sys.executable, "run_v2.py", "--dataset_file_name=v2_in.dat", f"--total_epsilon={eps}",
                         f"--subdividing_inner_parameter={inner}", f"--trajectory_number_to_generate={n_out}"],
-                       cwd=PT, capture_output=True, text=True, timeout=7200, env=env)
+                       cwd=PT, capture_output=True, text=True, timeout=1200, env=env)   # a run that hangs is a failure (plan: up to 3 tries)
     if r.returncode: raise RuntimeError(r.stderr[-400:])
     return read(f"{PT}/generated_tras.txt")
 

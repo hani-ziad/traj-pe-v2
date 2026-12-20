@@ -5,6 +5,7 @@ ARM: primary            union of the three families' named rep1 priors (the conf
      swap                prior written for another city (Stockholm<->Austin, SF<->LA), named rep1 union (secondary)
      prioronly           the primary prior with the last-round edit, no data used (reference; EPS ignored)
      floor               private half itself scored against the reference half (noise floor; EPS ignored)
+     oneday              primary prior, but Traj-PE gets the baselines' input: one day per person (exploratory fairness check)
 10 runs (seeds 2027000-2027009) per dataset x eps; resumable. Results: results/trajpe_<ARM>.json"""
 import sys, os, json, time, pickle, traceback, numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
@@ -16,7 +17,7 @@ OUT = f"/home/claude/traj-pe-v2/results/trajpe_{arm.replace(':', '_')}.json"
 res = json.load(open(OUT)) if os.path.exists(OUT) else {}
 def save(): json.dump(res, open(OUT + ".tmp", "w")); os.replace(OUT + ".tmp", OUT)
 def prior_for(ds):
-    if arm in ("primary", "prioronly"): return PR.primary(ds)
+    if arm in ("primary", "prioronly", "oneday"): return PR.primary(ds)
     if arm.startswith("fam:"): _, f, r = arm.split(":"); return PR.load(f, ds, "named", int(r))[0]
     if arm.startswith("hidden:"): return PR.load(arm.split(":")[1], ds, "hidden", 1)[0]
     if arm == "swap":
@@ -40,6 +41,10 @@ for e in EPS:
                     prior = prior_for(ds)
                     if prior is None: continue
                     if arm == "prioronly": syn, info = TP.prior_only(prior, min(len(set(U)), 5000), rng), {}
+                    elif arm == "oneday":
+                        import baselines as BL
+                        one = BL.one_day_per_person(P, U, np.random.default_rng(20261221 + s))
+                        syn, info = TP.run(one, list(range(len(one))), prior, e, rng)
                     else: syn, info = TP.run(P, U, prior, e, rng)
                 r = M.primary(R, syn); r.update(M.secondary(R, syn)); r.update(info); r["sec"] = time.time() - t0
             except Exception as ex:

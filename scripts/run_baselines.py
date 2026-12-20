@@ -20,7 +20,8 @@ for e in EPS:
             one = B.one_day_per_person(P, U, np.random.default_rng(20261221 + s)); n_people = len(one)
             for mi, m in enumerate(METHODS):
                 key = f"{ds}|{m}|eps{e:g}|s{s}"
-                if key in res: continue
+                if key in res and ('error' not in res[key] or res[key].get('tries', 1) >= 3): continue
+                tries = res.get(key, {}).get('tries', 0) + 1 if key in res else 1
                 rng = np.random.default_rng([2027000 + s, 7 + mi])
                 n_hat, n_out, e_m = B.noisy_size(n_people, e, rng)
                 xy = [t[:, :2] for t in one]; t0 = time.time()
@@ -35,5 +36,6 @@ for e in EPS:
                     r.update(n_hat=n_hat, n_out=len(syn), sec=time.time() - t0)
                 except Exception as ex:
                     r = {"error": repr(ex)[-300:]}; traceback.print_exc()
+                r["tries"] = tries
                 res[key] = r; save(); print(key, {k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items() if k in ("density_jsd", "trip_jsd", "sec", "error")}, flush=True)
 print("ALL DONE")
