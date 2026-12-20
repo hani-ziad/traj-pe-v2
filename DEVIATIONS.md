@@ -4,6 +4,7 @@ Every change to `PREREGISTRATION.md` after tag `prereg-v1` is listed here, with 
 
 | Date | Section | Change | Reason | Runs affected |
 |---|---|---|---|---|
+| 2026-12-21 | §2 | Factual correction, not a design change: the plan says prior generation "started a few hours before this plan was committed". The request log shows it started at 20:18 UTC, eight minutes before the commit (20:26 UTC), and ended at 21:09 UTC. The prompts were fixed before the commit and contain no data. | Accuracy of the disclosure | None |
 
 ## Implementation notes (not changes to the plan)
 
