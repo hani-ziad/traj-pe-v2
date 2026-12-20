@@ -37,6 +37,7 @@ Secondary arms: `fam:<claude|gemini|deepseek>:<1|2|3>`, `hidden:<family>`, `swap
 
 ## 9. Leakage checks
 `python3 scripts/memorisation.py` (pre-registered) and `python3 scripts/memorisation_seq.py` (exploratory follow-up).
+Audit: `python3 scripts/audit.py 3000 1 0` and `python3 scripts/audit.py 3000 1 1` (two terminals, about 1 hour each), then `python3 scripts/audit.py merge 1`. Result: lower bound 0.01 for a claimed ε of 1.
 
 ## 10. Tables and paper
 1. `python3 scripts/summarize.py` writes `results/summary.md` and `results/summary.json` (all tables, secondary Holm family).
