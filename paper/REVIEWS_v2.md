@@ -1,0 +1,29 @@
+# Reviews of the v2 draft (21 Dec 2026)
+
+## Self-review (before outside reviews) — fixed in the draft
+- Hidden-name priors also beat the comparator in all five cities (added).
+- Post hoc best baseline per city (planned secondary) reported.
+- PrivTrace at ε = 2 and 4 compared; LA at ε = 2 is the one exception on density (added).
+- Inference is conditional on the fixed split, priors and data (limitation added).
+- "Same public information" overstated: Traj-PE's prior is its own public input (reworded).
+- Plan's disclosure said priors started "a few hours" before the freeze; the log says 8 minutes (corrected, logged in DEVIATIONS.md).
+
+## Gemini (Neon, thinking High): major revision (borderline reject), confidence 4/5
+Ranked weaknesses and asked fixes:
+1. HRNet and DP-STTS missing ("convenience excuses"). Fix: rent a cloud GPU for HRNet; run DP-STTS on regularly sampled GeoLife without thinning, or add DPTraj-PM.
+2. Prior-only beats Traj-PE; the "data help when the model knows little" defence is unproven because prior-only errors of the hidden-name and swapped priors are not reported; no post-cutoff or shifted dataset.
+3. Audit has no power (lower bound 0.01). Fix: worst-case canary (weight 1, single day, aligned to a surviving candidate, hours packed), multi-canary audit (Steinke et al. 2023) and a bug-injected positive control (e.g., σ halved).
+4. Unequal assumptions: baselines 1 day/person vs Traj-PE all days; prompts carry era, modality and length hints that fingerprint the datasets. Fix: make one-day input primary or give baselines multi-day input; ablate prompt hints; stop saying "equal contribution bounds".
+5. Pre-registration integrity: private Git tag, commit dates forgeable; prior generation overlapped. Fixed split = pseudoreplication. Fix: OSF/AsPredicted; call it an internal frozen protocol unless externally timestamped; ≥5 random splits and all three draws; qualify p-values in 5.1.
+6. Reporting and geo rigour: no maps, 3 km cells, missing full tables (all ε, secondary metrics, families × draws, Gemini/DeepSeek hidden priors). Fix: appendix tables, residual maps, top OD flows, finer grid in main text.
+Inconsistencies: Beijing prior-only ties (not "every city"); "equal contribution bound" wording; priors exceed 40 lines per call; memorisation check used only rep1 priors; hidden-name claim not verifiable from Table 3; LA/SF ε = 4 not reported; baselines' budget split not stated; raw prior not reported; cost/runtime not reported; Beijing swap missing.
+Status of earlier concerns: (1) partial, (2) addressed with caveats, (3) partial, (4) addressed in design, under-reported, (5) addressed, (6) half, (7) substantively unaddressed.
+
+## Elicit (research agent): major revision, confidence moderate
+1. Registration and provenance not independently verifiable (it read 21 Dec 2026 as a future date). Fix: immutable registration, timestamps, model versions, request logs; say what was inspected before the freeze; otherwise call results exploratory.
+2. Private-data contribution overstated: similar scores across priors in two cities do not prove the votes caused accuracy. Fix: prior-only results for every named, hidden and swapped prior, plus data-independent and shuffled-vote controls, each compared with its own voted release; narrow the wording until then.
+3. Competitive test incomplete: HRNet and DP-STTS missing, no road-aware baseline; no full city × method × budget matrix. Fix: run at least one road-aware and one deep comparator, or narrow title/abstract/conclusions and leave the request open.
+4. "Equal assumptions" too strong (LLM prior, all days vs one day). Fix: state exactly what each method receives; matched one-day comparisons.
+5. Statistics and audit: fixed split → conditional inference; audit weak; joint 95% bound not shown. Fix: run-level results, exact adjusted p-values, repeated splits/person resampling (exploratory), audit likelihood and bound code, more neighbouring pairs, release scope of evaluation statistics.
+Inconsistencies: Beijing prior-only tie; hidden-name claim needs a per-city table; LDPTrace is not "worst everywhere" (SF trip, Beijing trip); "noise floor" is not a lower bound, rename; LA ε = 2 is a near-tie, not an exception; list the 50 secondary tests; ablate before attributing the LA jump to the round switch.
+Earlier concerns: plan partial (pending verification); providers addressed; equal assumptions partial; families substantially addressed; held-out scoring addressed; road/deep + all ε partial; audit attempted but weak.
