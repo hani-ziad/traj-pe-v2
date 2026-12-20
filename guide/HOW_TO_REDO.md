@@ -37,3 +37,8 @@ Secondary arms: `fam:<claude|gemini|deepseek>:<1|2|3>`, `hidden:<family>`, `swap
 
 ## 9. Leakage checks
 `python3 scripts/memorisation.py` (pre-registered) and `python3 scripts/memorisation_seq.py` (exploratory follow-up).
+
+## 10. Tables and paper
+1. `python3 scripts/summarize.py` writes `results/summary.md` and `results/summary.json` (all tables, secondary Holm family).
+2. The paper is in `paper/`: `body.tex` (text), `app_*.tex` (appendices), `refs.tex`, `template_v2.tex` (MDPI wrapper; needs the MDPI `Definitions/` folder, as in the Overleaf project "Traj-PE v2 (pre-registered, ISPRS IJGI)"). For a quick local preview without the MDPI class: `pdflatex main_local.tex` twice.
+3. Overleaf sync: the files are pasted into the Overleaf project of the same names; `template.tex` there holds `template_v2.tex`.
