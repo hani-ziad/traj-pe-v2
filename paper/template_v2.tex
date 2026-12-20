@@ -1,0 +1,79 @@
+% Traj-PE manuscript, MDPI ijgi template (Definitions/ folder from the MDPI template is required to compile).
+% The template's unused Chicago and APA reference blocks and its instruction comments are left out of this copy.
+
+\documentclass[ijgi,article,submit,pdftex,moreauthors]{Definitions/mdpi}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric}
+
+\firstpage{1} 
+\makeatletter 
+\setcounter{page}{\@firstpage} 
+\makeatother
+\MSidnumber{0} % Manuscript id number
+\pubvolume{1}
+\articlenumber{0}
+\pubyear{2027}
+\copyrightyear{2027}
+\datereceived{} % The received date
+\datedecision{ } % The first decision date
+\dateaccepted{} % The accepted date
+\datepublished{} % The published date
+
+\Title{Does LLM-Seeded Private Evolution for Trajectories Hold Up? A Pre-Registered Test on Held-Out Data from New Providers}
+
+\Author{Hani AbuSharkh *, Azmi Alazzam, Asem Omari, Ghassan Malkawi and Muhammad Wannous}
+
+\AuthorNames{Hani AbuSharkh, Azmi Alazzam, Asem Omari, Ghassan Malkawi and Muhammad Wannous}
+
+\address[1]{Higher Colleges of Technology, Al Ain, United Arab Emirates; habusharkh@hct.ac.ae (H.A.); aalazzam@hct.ac.ae (A.A.); aomari@hct.ac.ae (A.O.); gmalkawi@hct.ac.ae (G.M.); mwannous@hct.ac.ae (M.W.)}
+
+\corres{Correspondence: habusharkh@hct.ac.ae}
+
+\abstract{Private Evolution lets a language model write candidate trajectories once and lets private users vote for them under differential privacy, with no training on private data. An earlier, exploratory benchmark found that this method, Traj-PE, beat established generators, but its analyses grew with the reviews. We therefore tested it again under an analysis plan frozen before any run, on held-out data from three providers we had never used: GeoLife GPS traces in Beijing and Gowalla and Brightkite check-ins in Stockholm, Austin, San Francisco and Los Angeles. Every method saw one half of the people and was scored on the other half, all competitors got the same public information and contribution bound, and the candidate days came from models of three companies. At person-level $\varepsilon = 1$, both planned hypotheses were supported in all five cities: Traj-PE's density error was 0.43 to 0.62 times, and its trip error 0.57 to 0.85 times, that of the pre-named comparator, PrivTrace with a fixed coarse grid (all Holm-adjusted $p \le 2.4 \times 10^{-6}$). The same test also showed a limit: the models' days alone, using no data and no budget, had a lower density error than Traj-PE in every city and a lower trip error in three of five. In the two large cities Traj-PE reached the same accuracy from priors that did not name the city or were written for another city, so the private data drove the release there; in the small cities the result leaned on the prior, and a planned memorisation check flagged the named priors.}
+
+\keyword{differential privacy; trajectory synthesis; location privacy; large language models; private evolution; pre-registration}
+
+\begin{document}
+
+\input{body}
+
+\vspace{6pt}
+
+\supplementary{Code and Data S1: the frozen analysis plan (PREREGISTRATION.md, tag prereg-v1), the list of deviations, the code of Traj-PE, of the baseline wrappers and of every analysis, the model-written priors with the full logs of every model call (request identifiers, settings and responses) and every per-run result file. Datasets and third-party baseline code are not included; the scripts that prepare them are.}
+
+\authorcontributions{Conceptualization, methodology, software, investigation, formal analysis, data curation and writing---original draft, H.A.; validation and writing---review and editing, A.A., A.O., G.M. and M.W. All authors have read and agreed to the published version of the manuscript.}
+
+\funding{This research received no external funding.}
+
+\institutionalreview{Not applicable. The study uses only public, de-identified datasets under their published terms of use, and no attempt was made to re-identify anyone.}
+
+\informedconsent{Not applicable.}
+
+\dataavailability{All datasets are public: GeoLife 1.3 \cite{zheng2010geolife} (Microsoft Research licence, non-commercial use) and the Gowalla and Brightkite check-ins \cite{cho2011friendship} distributed by SNAP. The analysis plan, code, priors, model-call logs and all result files are provided as Supplementary Materials and will be made public in a repository when the paper is published.}
+
+\acknowledgments{During the preparation of this work the authors used Claude (Anthropic), Gemini (Google) and DeepSeek to write the candidate trajectories that the method starts from, and Claude to assist with the code and to help draft and edit the text. The authors reviewed and edited the output and take full responsibility for the content of this publication.}
+
+\conflictsofinterest{The authors declare no conflicts of interest.}
+
+\abbreviations{Abbreviations}{%
+The following abbreviations are used in this manuscript:\\
+
+\noindent
+\begin{tabular}{@{}ll}
+DP & Differential privacy\\
+PE & Private Evolution\\
+LLM & Large language model\\
+JSD & Jensen--Shannon divergence
+\end{tabular}
+}
+
+\appendixstart
+\appendix
+\input{app_prompts}
+\input{app_prereg}
+\input{app_dev}
+\input{app_results}
+
+\input{refs}
+
+\end{document}
