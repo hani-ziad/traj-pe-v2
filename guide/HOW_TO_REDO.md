@@ -70,3 +70,6 @@ Audit: `python3 scripts/audit.py 3000 1 0` and `python3 scripts/audit.py 3000 1 
 
 ## 16. Prior-informed baseline (exploratory)
 - `python3 scripts/run_prior_mix.py` (about 15 minutes; never together with another PrivTrace job) writes `results/prior_mix.json`; `scripts/make_results_table.py` adds its rows to the appendix table.
+
+## 17. Corrected DP Markov baseline
+- `python3 scripts/run_baselines.py markovfix 1 0.5 2 4` (5 minutes) writes `results/baselines_markovfix.json`; `scripts/summarize.py` uses these runs and keeps the old ones under the name `DPMarkov_v1_undernoised` (not shown in the paper).

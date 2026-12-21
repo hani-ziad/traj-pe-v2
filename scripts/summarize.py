@@ -13,6 +13,7 @@ for f in os.listdir(R):
         p = k.split("|")
         if f.startswith("trajpe_"): ds, e, s = p; m = "TrajPE:" + f[7:-5]
         else: ds, m, e, s = p
+        if f == "baselines_other.json" and m == "DPMarkov": m = "DPMarkov_v1_undernoised"    # sensitivity bound was wrong (DEVIATIONS.md); corrected runs are in baselines_markovfix.json
         src.setdefault((m, ds, e), []).append(v)
 def gm(rs, met):
     x = [r[met] for r in rs if r.get(met) is not None]

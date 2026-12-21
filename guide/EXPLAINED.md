@@ -41,7 +41,7 @@ All of this is written up honestly in the paper; nothing was hidden or changed a
 - Why stolen memory can't explain the big-city win: it still wins there when the AI is not told the city, its days are moved away from the centre, they come from another city, or are random. None of those can contain real records of the city.
 
 ## Target journal and framing (21 Dec 2026)
-- Now aimed at MDPI Applied Sciences (Q2). Authors: Hani AbuSharkh (first, corresponding), Azmi Alazzam, Asem Omari, Ghassan Malkawi, Muhammad Wannous.
+- Now aimed at MDPI Applied Sciences (Q2). Authors: Hani AbuSharkh (first, corresponding), Azmi Alazzam, Asem Omari, Ghassan Malkawi, Lama Al Lbaisi.
 - New title: "Is the Language Model Doing the Work? A Frozen-Protocol Test of LLM-Seeded Private Evolution for Trajectory Data".
 - The main message: Traj-PE beats the other private generators, but the AI's days alone are already very good, so AI-seeded private methods must always be compared with the AI alone.
 
@@ -50,3 +50,6 @@ All of this is written up honestly in the paper; nothing was hidden or changed a
 
 ## A competitor that also gets the AI's days
 - We gave PrivTrace the same AI-written days by simply mixing them into its output (half and half). When the AI knows the city, this simple mix is as good as Traj-PE on density (Traj-PE is still better on trips). When the AI is not told the city, the mix is poor and Traj-PE is far better in the big cities. This is the fairest picture of what the private voting really adds.
+
+## A bug found by the last review
+- Our own simple Markov competitor added too little noise for the privacy level it claimed (it counted a person's repeated moves several times). We fixed it and reran it; it got slightly worse, and no main result changed.

@@ -8,7 +8,7 @@ def cell(k, ds, e):
     v = t.get(f"{k}|{ds}|{e}")
     return "--" if not v or v.get("density_jsd") is None else f"{v['density_jsd']:.3f} / {v['trip_jsd']:.3f}"
 # 1. all privacy levels
-meth = [("Traj-PE", "TrajPE:primary"), ("PrivTrace, fixed $L_1$", "PrivTrace_fixedL1"), ("PrivTrace, default", "PrivTrace_default"), ("PrivTrace, tuned", "PrivTrace_tuned"),
+meth = [("Traj-PE", "TrajPE:primary"), ("PrivTrace, fixed grid", "PrivTrace_fixedL1"), ("PrivTrace, default", "PrivTrace_default"), ("PrivTrace, tuned", "PrivTrace_tuned"),
         ("AdaTrace", "AdaTrace"), ("DP Markov", "DPMarkov"), ("LDPTrace (local)", "LDPTrace"), ("DP-VAE$^\\dagger$", "DPVAE"), ("DPTraj-PM$^\\dagger$", "DPTrajPM")]
 L = ["\\section[\\appendixname~\\thesection]{All Privacy Levels}\\label{app:eps}",
      "\\begin{table}[H]\\caption{Density / trip error at every privacy level (geometric means of 10 runs). Central-DP baselines run at $0.95\\,\\varepsilon$ after the $0.05\\,\\varepsilon$ noisy count; LDPTrace runs at $\\varepsilon$ under local DP. $^\\dagger$ Exploratory, added after the frozen plan.\\label{tab:eps}}\\centering\\scriptsize",

@@ -129,3 +129,33 @@ def dp_vae(inp_timed, eps, n_out, seed, epochs=30, bs=256, K=8):
         L = int(np.clip(round(x[-1] * 12), 3, 12)); s = np.linspace(0, K - 1, L)
         out.append(np.c_[np.interp(s, np.arange(K), xs), np.interp(s, np.arange(K), ys), np.interp(s, np.arange(K), hs)])
     return out
+
+def dp_markov_fixed(priv, eps, rng, n_out, G=12, delta=1e-5):
+    """DP first-order Markov baseline with a correct sensitivity bound (correction of 21 Dec 2026, see DEVIATIONS.md).
+    The v1 code (dp_markov.fit_sample) added Gaussian noise for L2 sensitivity sqrt(13) but counted a person's first
+    five transitions and first six hours with repeats, so one person could move one cell by 5 or 6 and the true bound
+    was sqrt(1 + 1 + 25 + 36) = sqrt(63): the noise was too small for the stated budget. Here each person adds at most
+    one count to each distinct transition and hour bin (and one start, one length), so sqrt(13) holds. Rest unchanged."""
+    import trajpe as TP
+    S = G * G; BOX = TP.BOX
+    cell = lambda p: np.clip(((p[:, :2] + BOX) / (2 * BOX) * G).astype(int), 0, G - 1) @ np.array([G, 1])
+    start = np.zeros(S); trans = np.zeros((S, S)); length = np.zeros(13); hour = np.zeros(24)
+    for t in priv:
+        c = cell(t); start[c[0]] += 1; length[min(len(t), 12)] += 1
+        for a, b in set(list(zip(c[:-1].tolist(), c[1:].tolist()))[:5]): trans[a, b] += 1
+        for h in set(int(h) % 24 for h in t[:6, 2]): hour[h] += 1
+    sig = TP.sigma_for(eps, delta, 1) * np.sqrt(13)
+    nz = lambda a: np.maximum(a + rng.normal(0, sig, a.shape) - sig, 0)
+    start, trans, length, hour = nz(start), nz(trans), nz(length), nz(hour)
+    length[:3] = 0
+    norm = lambda a: a / a.sum() if a.sum() > 0 else np.ones_like(a) / a.size
+    out = []
+    for _ in range(n_out):
+        L = rng.choice(13, p=norm(length)); c = rng.choice(S, p=norm(start)); cs = [c]
+        for _ in range(L - 1):
+            c = rng.choice(S, p=norm(trans[c])) if trans[c].sum() > 0 else c; cs.append(c)
+        cs = np.array(cs); w = 2 * BOX / G
+        xy = np.c_[cs // G, cs % G] * w - BOX + rng.uniform(0, w, (L, 2))
+        hs = np.sort(rng.choice(24, size=L, p=norm(hour)) + rng.uniform(0, 1, L))
+        out.append(np.c_[xy, hs])
+    return out

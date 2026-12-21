@@ -7,7 +7,7 @@ The plan below is \texttt{PREREGISTRATION.md} at tag \texttt{prereg-v1} (commit 
 \item[\S3] Datasets, boxes, units, pre-processing and the 50/50 person split (seed 20261221) as in Section~\ref{sec:design}.
 \item[\S4] Person-level $(\varepsilon, 10^{-5})$-DP, primary $\varepsilon = 1$, secondary 0.5, 2, 4; equal public information and contribution bounds for every method.
 \item[\S5] Method frozen as in Section~\ref{sec:method}; primary prior the union of the three families' first named prior; unit tests and an equivalence check before any held-out run.
-\item[\S6] Comparator PrivTrace with fixed $L_1 = 4$; secondary baselines; DP-STTS and HRNet if their code runs on our input within two working days each; LDPTrace separately.
+\item[\S6] Comparator PrivTrace with its first-level grid fixed at $4 \times 4$; secondary baselines; DP-STTS and HRNet if their code runs on our input within two working days each; LDPTrace separately.
 \item[\S7] Primary outcomes density and trip error on the $20 \times 20$ grid; secondary outcomes as in Section~\ref{sec:design}.
 \item[\S8] 10 runs; one-sided Welch tests on log errors; one Holm family of 10 tests; a hypothesis is supported if rejected in at least 4 of 5 cities.
 \item[\S9] Memorisation check (50 m, 5 km shifts, flag above 2), city-swap control, end-to-end audit at 2500 people, unit tests.

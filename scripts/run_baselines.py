@@ -11,7 +11,7 @@ OUT = f"/home/claude/traj-pe-v2/results/baselines_{group}.json"
 res = json.load(open(OUT)) if os.path.exists(OUT) else {}
 def save(): json.dump(res, open(OUT + ".tmp", "w")); os.replace(OUT + ".tmp", OUT)
 SPLIT = int(group[5:]) if group.startswith("split") else None      # splitK: comparator only, person split seed 20261221 + K (exploratory)
-METHODS = {"pt": ["PrivTrace_fixedL1", "PrivTrace_default", "PrivTrace_tuned"], "other": ["AdaTrace", "DPMarkov", "LDPTrace"], "deep": ["DPVAE", "DPTrajPM"]}.get(group, ["PrivTrace_fixedL1"])
+METHODS = {"pt": ["PrivTrace_fixedL1", "PrivTrace_default", "PrivTrace_tuned"], "other": ["AdaTrace", "DPMarkov", "LDPTrace"], "deep": ["DPVAE", "DPTrajPM"], "markovfix": [None, "DPMarkov"]}.get(group, ["PrivTrace_fixedL1"])
 for e in EPS:
     for s in range(10):
         for ds in DSETS:
@@ -23,6 +23,7 @@ for e in EPS:
             R = [t for t, sp in zip(d["trajs"], d["split"]) if sp == "reference"]
             one = B.one_day_per_person(P, U, np.random.default_rng(20261221 + s)); n_people = len(one)
             for mi, m in enumerate(METHODS):
+                if m is None: continue      # keeps the seed index of the original group
                 key = f"{ds}|{m}|eps{e:g}|s{s}"
                 if key in res and ('error' not in res[key] or res[key].get('tries', 1) >= 3): continue
                 tries = res.get(key, {}).get('tries', 0) + 1 if key in res else 1
@@ -33,6 +34,7 @@ for e in EPS:
                     if m.startswith("PrivTrace"): syn = B.privtrace(xy, e_m, n_out, m.split("_")[1])
                     elif m == "AdaTrace": syn = B.adatrace(xy, e_m, n_out, rng)
                     elif m == "LDPTrace": syn = B.ldptrace(xy, e, n_out, 2027000 + s, rng)   # local DP: own model, full eps
+                    elif m == "DPMarkov" and group == "markovfix": syn = B.dp_markov_fixed(one, e_m, rng, n_out)
                     elif m == "DPMarkov": syn = B.dp_markov(one, e_m, n_out, rng)
                     elif m == "DPVAE": syn = B.dp_vae(one, e_m, n_out, 2027000 + s)
                     elif m == "DPTrajPM": syn = B.dptraj_pm(xy, e_m, n_out, 2027000 + s, rng)
