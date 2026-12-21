@@ -1,5 +1,5 @@
 \section[\appendixname~\thesection]{Every Prior}\label{app:priors}
-\begin{table}[H]\caption{Density / trip error at $\varepsilon = 1$ for every prior: Traj-PE's release (V), the prior alone with one round of the model-free edit and no data (P) and Traj-PE run on uniform random days in place of the private half (U, data-independent control). Geometric means of 10 runs.\label{tab:priors}}\centering\scriptsize
+\begin{table}[H]\caption{Density / trip error at $\varepsilon = 1$ for every prior: Traj-PE's release (V), the prior alone with one round of the model-free edit and no data (P) and Traj-PE run on uniform random days in place of the private half, the prior kept (U, random-data control). Geometric means of 10 runs.\label{tab:priors}}\centering\scriptsize
 \begin{tabular}{llccccc}\toprule
 Prior & & Sto & Aus & SF & LA & Bei \\ \midrule
 Primary (union of rep 1) & V & 0.101 / 0.304 & 0.120 / 0.408 & 0.245 / 0.605 & 0.243 / 0.787 & 0.285 / 0.732 \\
@@ -30,6 +30,6 @@ Claude, hidden, moved 12 km & V & 0.102 / 0.320 & 0.129 / 0.406 & 0.485 / 0.780 
  & P & 0.612 / 0.848 & 0.606 / 0.837 & 0.645 / 0.878 & 0.648 / 0.899 & 0.816 / 0.968 \\
 Gemini, hidden, moved 12 km & V & 0.102 / 0.318 & 0.131 / 0.420 & 0.497 / 0.795 & 0.593 / 0.848 & 0.744 / 0.932 \\
  & P & 0.674 / 0.821 & 0.620 / 0.831 & 0.685 / 0.872 & 0.785 / 0.924 & 0.885 / 0.962 \\
-Uniform random days (no model) & V & 0.117 / 0.388 & 0.151 / 0.489 & 0.648 / 0.966 & 0.478 / 0.980 & 0.661 / 0.996 \\
+Uniform-prior start (no model) & V & 0.117 / 0.388 & 0.151 / 0.489 & 0.648 / 0.966 & 0.478 / 0.980 & 0.661 / 0.996 \\
  & P & 0.653 / 0.991 & 0.681 / 0.993 & 0.699 / 0.996 & 0.481 / 0.995 & 0.707 / 0.998 \\
 \bottomrule\end{tabular}\end{table}

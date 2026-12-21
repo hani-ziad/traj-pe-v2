@@ -29,9 +29,9 @@ for f in ("claude", "gemini", "deepseek"):
 rows.append(("Other city's prior", "TrajPE:swap", "TrajPE:prioronly_swap", None))
 for f in ("claude", "gemini"):
     rows.append((f"{f.capitalize()}, hidden, moved 12 km", f"TrajPE:prior_hiddenshift_{f}", f"TrajPE:prioronly_hiddenshift_{f}", None))
-rows.append(("Uniform random days (no model)", "TrajPE:prior_uniform", "TrajPE:prioronly_uniform", None))
+rows.append(("Uniform-prior start (no model)", "TrajPE:prior_uniform", "TrajPE:prioronly_uniform", None))
 L = ["\\section[\\appendixname~\\thesection]{Every Prior}\\label{app:priors}",
-     "\\begin{table}[H]\\caption{Density / trip error at $\\varepsilon = 1$ for every prior: Traj-PE's release (V), the prior alone with one round of the model-free edit and no data (P) and Traj-PE run on uniform random days in place of the private half (U, data-independent control). Geometric means of 10 runs.\\label{tab:priors}}\\centering\\scriptsize",
+     "\\begin{table}[H]\\caption{Density / trip error at $\\varepsilon = 1$ for every prior: Traj-PE's release (V), the prior alone with one round of the model-free edit and no data (P) and Traj-PE run on uniform random days in place of the private half, the prior kept (U, random-data control). Geometric means of 10 runs.\\label{tab:priors}}\\centering\\scriptsize",
      "\\begin{tabular}{ll" + "c" * 5 + "}\\toprule", "Prior & & " + " & ".join(NM[d] for d in DS) + " \\\\ \\midrule"]
 for lab, kv, kp, ku in rows:
     L.append(f"{lab} & V & " + " & ".join(cell(kv, d, "eps1") for d in DS) + " \\\\")
@@ -45,7 +45,7 @@ names = {"density40_jsd": "density, $40 \\times 40$", "density_shift_jsd": "dens
          "rare_recall_higher_better": "rare-cell recall", "nextcell_top5_higher_better": "next-cell top-5"}
 fam = S["secondary_family"]
 L = ["\\section[\\appendixname~\\thesection]{Secondary Tests}\\label{app:secondary}",
-     "\\begin{table}[H]\\caption{The 50 secondary tests at $\\varepsilon = 1$ (Traj-PE vs the comparator, two-sided Welch, on log errors for error metrics and on raw values for F1, recall and accuracy; Holm over all 50). Entry: the better method (T = Traj-PE, P = PrivTrace) and the Holm-adjusted $p$; n.s. = $p \\ge 0.05$. The hour error is not tested because PrivTrace writes no times.\\label{tab:secondary}}\\centering\\scriptsize",
+     "\\begin{table}[H]\\caption{The 50 secondary tests at $\\varepsilon = 1$ (Traj-PE vs the comparator, two-sided Welch, on log errors for error metrics and on raw values for F1, recall and accuracy; Holm over all 50). Entry: the better method (T = Traj-PE, P = PrivTrace) and the Holm-adjusted $p$; n.s. = $p \\ge 0.05$. The hour error is not tested because PrivTrace writes no times. As in Table~\\ref{tab:primary}, the $p$-values describe run-to-run randomness for this split and these priors.\\label{tab:secondary}}\\centering\\scriptsize",
      "\\begin{tabular}{l" + "c" * 5 + "}\\toprule", "Outcome & " + " & ".join(NM[d] for d in DS) + " \\\\ \\midrule"]
 for m, lab in names.items():
     cells = []

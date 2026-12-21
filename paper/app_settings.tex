@@ -1,0 +1,14 @@
+\section[\appendixname~\thesection]{Baseline Settings and the Development Study}\label{app:settings}
+\textit{Development study.} Traj-PE's constants (candidate count, five rounds, step sizes, one-$\sigma$ threshold, budget split, small-signal rule, hour step) were fixed on data from other providers and cities than those used here (a Japanese mobile-phone dataset, Porto taxi trips and Foursquare check-ins in New York and Tokyo); none was changed for this test. That study is unpublished; its code and results are in the repository.
+
+\begin{table}[H]\caption{Settings of the baselines. Third-party code is unchanged; each baseline gets one day per person, the public box and $0.95\,\varepsilon$ after the noisy count (LDPTrace: $\varepsilon$ under local DP).\label{tab:settings}}\centering\scriptsize
+\begin{tabular}{lp{10.5cm}}\toprule
+Baseline & Settings \\ \midrule
+PrivTrace, fixed $L_1$ (comparator) & first-level grid $4 \times 4$, subdivision parameter 200; public box instead of the data's extent \\
+PrivTrace, default / tuned & its own first-level rule ($2 \times 2$ fallback where the rule stops); subdivision parameter 200 / 100 \\
+AdaTrace & defaults of its public code \\
+DP Markov (ours) & $12 \times 12$ grid; start cell, length, first five transitions and first six hours per person; Gaussian noise for $L_2$ sensitivity $\sqrt{13}$, one-$\sigma$ threshold; days of at least three points \\
+LDPTrace & defaults of its public code, seed varied per run \\
+DPTraj-PM & defaults of its public code (grid 6, three levels, prefix share 0.6); points spread uniformly inside their cell; output resampled to the common size \\
+DP-SGD autoencoder (ours) & variational autoencoder, latent size 8, two hidden layers of 128 units, each day as 8 timed points plus its length; Adam (learning rate $10^{-3}$), batch 256, 30 epochs, clipping norm 1, Opacus with RDP accounting; not tuned \\
+\bottomrule\end{tabular}\end{table}
