@@ -61,3 +61,6 @@ Audit: `python3 scripts/audit.py 3000 1 0` and `python3 scripts/audit.py 3000 1 
 - `python3 scripts/run_trajpe.py landaware 1`, then `python3 scripts/geo_validity_land.py`.
 - `python3 scripts/audit_lr.py 20000 ok 0` and `... 1` (about an hour each), then `python3 scripts/audit_lr.py merge ok`.
 - Rebuild tables as in step 12.
+
+## 14. DP-VAE diagnostic (exploratory)
+- `python3 scripts/dpvae_diagnostic.py` (about 3 minutes) writes `results/dpvae_diagnostic.json`.

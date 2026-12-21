@@ -41,6 +41,9 @@ All of this is written up honestly in the paper; nothing was hidden or changed a
 - Why stolen memory can't explain the big-city win: it still wins there when the AI is not told the city, its days are moved away from the centre, they come from another city, or are random. None of those can contain real records of the city.
 
 ## Target journal and framing (21 Dec 2026)
-- Now aimed at MDPI Applied Sciences (Q2), sole author: Hani AbuSharkh.
+- Now aimed at MDPI Applied Sciences (Q2). Authors: Hani AbuSharkh (first, corresponding), Azmi Alazzam, Asem Omari, Ghassan Malkawi.
 - New title: "Is the Language Model Doing the Work? A Frozen-Protocol Test of LLM-Seeded Private Evolution for Trajectory Data".
 - The main message: Traj-PE beats the other private generators, but the AI's days alone are already very good, so AI-seeded private methods must always be compared with the AI alone.
+
+## Why the neural-network baseline gets worse with more budget
+- We checked: with less noise its points bunch up in the city centre, because the privacy clipping lets it learn only the average in the training time we gave it. Without privacy the same network is as good as Traj-PE on density. So this baseline is weak because we did not tune it, and the paper says so.

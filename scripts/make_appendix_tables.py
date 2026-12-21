@@ -31,7 +31,7 @@ for f in ("claude", "gemini"):
     rows.append((f"{f.capitalize()}, hidden, moved 12 km", f"TrajPE:prior_hiddenshift_{f}", f"TrajPE:prioronly_hiddenshift_{f}", None))
 rows.append(("Uniform random days (no model)", "TrajPE:prior_uniform", "TrajPE:prioronly_uniform", None))
 L = ["\\section[\\appendixname~\\thesection]{Every Prior}\\label{app:priors}",
-     "\\begin{table}[H]\\caption{Density / trip error at $\\varepsilon = 1$ for every prior: Traj-PE's release (V), the prior alone with the light edit and no data (P) and Traj-PE run on uniform random days in place of the private half (U, data-independent control). Geometric means of 10 runs.\\label{tab:priors}}\\centering\\scriptsize",
+     "\\begin{table}[H]\\caption{Density / trip error at $\\varepsilon = 1$ for every prior: Traj-PE's release (V), the prior alone with one round of the model-free edit and no data (P) and Traj-PE run on uniform random days in place of the private half (U, data-independent control). Geometric means of 10 runs.\\label{tab:priors}}\\centering\\scriptsize",
      "\\begin{tabular}{ll" + "c" * 5 + "}\\toprule", "Prior & & " + " & ".join(NM[d] for d in DS) + " \\\\ \\midrule"]
 for lab, kv, kp, ku in rows:
     L.append(f"{lab} & V & " + " & ".join(cell(kv, d, "eps1") for d in DS) + " \\\\")
