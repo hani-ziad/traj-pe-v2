@@ -26,3 +26,6 @@ Every change to `PREREGISTRATION.md` after tag `prereg-v1` is listed here, with 
 - Two more secondary baselines, not in the plan: `deep` group in `scripts/run_baselines.py` = DP-VAE (our DP-SGD autoencoder, v1 model) and DPTraj-PM (v1 Linux port, default grid 6, cell jitter, resampled to n_out).
 - `landaware` arm of `scripts/run_trajpe.py`: edits that put a point on water are redrawn (public land mask). Water shares in `scripts/geo_validity_land.py`.
 - `scripts/audit_lr.py`: worst-case audit with the exact log-likelihood-ratio statistic and 20,000 runs per arm.
+
+## Author line (21 Dec 2026)
+- The author line of `PREREGISTRATION.md` now names only Hani AbuSharkh, with the agreement of the four colleagues listed at the freeze. This is the only change to the file since tag `prereg-v1` (`git diff prereg-v1 -- PREREGISTRATION.md`); the tag itself is unchanged.
