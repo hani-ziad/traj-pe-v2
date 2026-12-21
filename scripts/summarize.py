@@ -7,6 +7,7 @@ R = "/home/claude/traj-pe-v2/results/"; DS = ["stockholm", "austin", "sf", "la",
 src = {}
 for f in os.listdir(R):
     if not f.endswith(".json") or not (f.startswith("trajpe_") or f.startswith("baselines_")): continue
+    if f.startswith("baselines_split") or f.startswith("trajpe_split"): continue     # other person splits: analysed separately (analyze_splits.py)
     for k, v in json.load(open(R + f)).items():
         if "error" in v: continue
         p = k.split("|")

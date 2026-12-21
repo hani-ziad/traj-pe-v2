@@ -27,3 +27,23 @@ Status of earlier concerns: (1) partial, (2) addressed with caveats, (3) partial
 5. Statistics and audit: fixed split → conditional inference; audit weak; joint 95% bound not shown. Fix: run-level results, exact adjusted p-values, repeated splits/person resampling (exploratory), audit likelihood and bound code, more neighbouring pairs, release scope of evaluation statistics.
 Inconsistencies: Beijing prior-only tie; hidden-name claim needs a per-city table; LDPTrace is not "worst everywhere" (SF trip, Beijing trip); "noise floor" is not a lower bound, rename; LA ε = 2 is a near-tie, not an exception; list the 50 secondary tests; ablate before attributing the LA jump to the round switch.
 Earlier concerns: plan partial (pending verification); providers addressed; equal assumptions partial; families substantially addressed; held-out scoring addressed; road/deep + all ε partial; audit attempted but weak.
+
+# Round 2 (revised draft, 21 Dec 2026)
+
+## Gemini: major revision (borderline reject), 4/5
+1. PrivTrace numbers at ε = 1 differ between the main tables and the appendix tables → real bug: `summarize.py` merged the five extra-split comparator runs into the frozen-split cells of the appendix tables. Fixed (split files excluded); the main tables and the confirmatory analysis were never affected.
+2. Box-centring confound: all boxes are centred on downtown, so even a hidden-name prior that puts its centre in the middle looks good. Fix asked: hidden prior moved off-centre; a non-LLM public prior.
+3. Contamination and registration authority: 36/36 flags; "pre-registered" wording; test a post-cutoff dataset or verbatim-recall check.
+4. No road-aware/deep baseline; (ε, δ) vs pure ε asymmetry.
+5. Audit cannot see a 2× bug and never probes the 1↔5 round switch (n ≈ 800).
+6. Non-monotone ε in LA (also ε = 4) and SF; no geographic validity (points on water); include maps.
+7. Dispersion, σ1 undefined, raw secondary values incl. hour error, model IDs pinned.
+Inconsistencies: range queries "every city" (Beijing n.s.); "within 0.01" (trip spans 0.018); LA ε = 2 also DP Markov lower; hour numbers not in a table; "noise floor" label left in a table.
+
+## Elicit: major revision, medium (monthly quota now used up)
+1. Same comparator mismatch → fix and say which runs.
+2. Gain over a strong prior is negative for density: put prior-only beside the main result, paired differences with uncertainty, frame as correction of weak priors.
+3. Parity and SOTA coverage incomplete (no road-aware/deep; one day vs all days; no comparable public prior for baselines). A fixed noise multiplier alone is not decisive for HRNet; the real-start leak is.
+4. Contamination cannot be excluded; state the DP claim is conditional on a fixed prior and does not cover what the model already knows; distinguish the DP release from published evaluation scores.
+5. Statistics/audit: run-level data, unadjusted vs adjusted intervals, clustered uncertainty, audit likelihood and bound code, power across noise scales.
+Corrections: range queries, family claim, LA ε = 2 near-tie (AdaTrace and DP Markov lower), best-baseline ratio for LA.

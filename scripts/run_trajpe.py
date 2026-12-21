@@ -11,6 +11,8 @@ ARM: primary            union of the three families' named rep1 priors (the conf
      nodata:<spec>        Traj-PE on that prior with the private days replaced by uniform random days (revision 1)
      splitK               primary arm on person split K (seed 20261221 + K), exploratory (revision 1)
      forceT1              primary arm with one vote round forced (ablation of the small-signal switch, revision 1)
+     prior:<spec>         Traj-PE on any prior spec, incl. hiddenshift:<f> (hidden prior moved 12 km off centre) and uniform (no model) (revision 2)
+     puredp               primary prior, pure eps-DP variant with Laplace votes (revision 2)
 10 runs (seeds 2027000-2027009) per dataset x eps; resumable. Results: results/trajpe_<ARM>.json"""
 import sys, os, json, time, pickle, traceback, numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
@@ -32,10 +34,16 @@ def prior_spec(spec, ds):
     if spec.startswith("fam:"): _, f, r = spec.split(":"); return PR.load(f, ds, "named", int(r))[0]
     if spec.startswith("hidden:"): return PR.load(spec.split(":")[1], ds, "hidden", 1)[0]
     if spec == "swap": return PR.primary(SWAP[ds]) if SWAP[ds] else None
+    if spec.startswith("hiddenshift:"):      # hidden-name prior moved 12 km off the box centre (revision 2): tests the centring confound
+        P = PR.load(spec.split(":")[1], ds, "hidden", 1)[0]; g = np.random.default_rng({"stockholm": 1, "austin": 2, "sf": 3, "la": 4, "beijing": 5}[ds])
+        a = g.uniform(0, 2 * np.pi); off = 12.0 * np.array([np.cos(a), np.sin(a)])
+        out = [np.c_[t[:, :2] + off, t[:, 2]] for t in P]; return [t for t in out if (np.abs(t[:, :2]) <= 30).all()]
+    if spec == "uniform":                     # no language model at all: 600 uniform random days as the prior (revision 2)
+        g = np.random.default_rng(424242); return TP_uniform(600, g)
 def prior_for(ds):
-    for pre in ("prioronly:", "prioronly_raw:", "nodata:"):
+    for pre in ("prioronly:", "prioronly_raw:", "nodata:", "prior:"):
         if arm.startswith(pre): return prior_spec(arm[len(pre):], ds)
-    if arm in ("primary", "prioronly", "oneday", "forceT1") or arm.startswith("split"): return PR.primary(ds)
+    if arm in ("primary", "prioronly", "oneday", "forceT1", "puredp") or arm.startswith("split"): return PR.primary(ds)
     if arm.startswith("fam:"): _, f, r = arm.split(":"); return PR.load(f, ds, "named", int(r))[0]
     if arm.startswith("hidden:"): return PR.load(arm.split(":")[1], ds, "hidden", 1)[0]
     if arm == "swap":
@@ -71,6 +79,7 @@ for e in EPS:
                         import baselines as BL
                         one = BL.one_day_per_person(P, U, np.random.default_rng(20261221 + s))
                         syn, info = TP.run(one, list(range(len(one))), prior, e, rng)
+                    elif arm == "puredp": syn, info = TP.run_pure(P, U, prior, e, rng)
                     else: syn, info = TP.run(P, U, prior, e, rng)
                 r = M.primary(R, syn); r.update(M.secondary(R, syn)); r.update(info); r["sec"] = time.time() - t0
             except Exception as ex:

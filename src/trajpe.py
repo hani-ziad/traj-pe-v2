@@ -128,3 +128,24 @@ def run(priv, uid, prior, eps, rng, hour_cal=True, out_cap=5000, log=None):
 def prior_only(prior, n_out, rng):
     """Reference arm: the prior with the last-round edit, no data used."""
     return [vary(prior[i], rng, 0.8, 0.5) for i in rng.integers(len(prior), size=n_out)]
+
+# ---------------- pure-DP variant (revision 2, exploratory; as in v1) ----------------
+def run_pure(priv, uid, prior, eps, rng, hour_cal=True, out_cap=5000):
+    """Pure eps-DP: Laplace noise of scale T/eps_v in each of T rounds (L1 sensitivity 1), threshold one scale b;
+    size and hours as in run(). Basic composition gives eps in total."""
+    w, n = person_weights(uid)
+    eps_a = 0.9 * eps if hour_cal else eps
+    n_hat = max(100, int(round(n + rng.laplace(0, 1 / (0.05 * eps_a))))); eps_v = 0.95 * eps_a
+    T = 5; m = ncand(n_hat); n_out = min(n_hat, out_cap); b = T / eps_v
+    Ep = embed(priv); cand = [prior[i] for i in rng.integers(len(prior), size=m)]
+    for r in range(T):
+        votes = np.bincount(nearest(Ep, embed(cand)), weights=w, minlength=m)
+        noisy = np.maximum(votes + rng.laplace(0, b, m) - b, 0)
+        if noisy.sum() <= 0: noisy[:] = 1
+        f = r / (T - 1); sk = 3.0 * (1 - f) + 0.8 * f; sh = 1.5 * (1 - f) + 0.5 * f
+        last = r == T - 1; pick = rng.choice(m, size=n_out if last else m, p=noisy / noisy.sum())
+        new = [vary(cand[i], rng, sk, sh) for i in pick]
+        if last: cand = new; break
+        cand = new
+    syn = hour_calibrate(priv, w, cand, 0.1 * eps, rng) if hour_cal else cand
+    return syn, dict(n_hat=n_hat, T=T, m=m, n_out=n_out, eps_votes=eps_v)

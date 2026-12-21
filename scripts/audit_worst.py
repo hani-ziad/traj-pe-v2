@@ -9,7 +9,8 @@ import sys, os, json, pickle, numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 import trajpe as TP, priors as PR
 from scipy.stats import beta
-R = "/home/claude/traj-pe-v2/results/"; EPS = 1.0; N_BASE = 2500
+R = "/home/claude/traj-pe-v2/results/"; EPS = 1.0; N_BASE = int(os.environ.get("AUDIT_N", "2500"))
+SFX = "" if N_BASE == 2500 else f"_n{N_BASE}"     # AUDIT_N=800: the size where the small-signal rule switches between 1 and 5 rounds (revision 2)
 prior = PR.primary("austin")
 d = pickle.load(open("/home/claude/v2/data/austin.pkl", "rb"))
 base_day = next(t for t, s in zip(d["trajs"], d["split"]) if s == "private" and len(t) >= 3 and t[0, 0] < -10 and t[0, 1] < -10)
@@ -56,12 +57,12 @@ def bound_at(pos, neg, t, delta=1e-5, a=0.05):
     return float(np.log((lo - delta) / hi)) if lo - delta > 0 else 0.0, tp, fp
 if __name__ == "__main__":
     if sys.argv[1] == "merge":
-        mode = sys.argv[2]; P = [np.load(R + f"audit_worst_{mode}_p{k}.npz") for k in (0, 1)]
+        mode = sys.argv[2]; P = [np.load(R + f"audit_worst_{mode}{SFX}_p{k}.npz") for k in (0, 1)]
         pos = np.r_[P[0]["pos"], P[1]["pos"]]; neg = np.r_[P[0]["neg"], P[1]["neg"]]
         h = len(pos) // 2; grid = np.quantile(np.r_[pos[:h], neg[:h]], np.linspace(0.5, 0.9995, 300))
         t = max(grid, key=lambda t: bound_at(pos[:h], neg[:h], t)[0]); lb, tp, fp = bound_at(pos[h:], neg[h:], t)
-        res = {"mode": mode, "claimed": EPS, "runs_per_arm": len(pos), "evaluation_runs": len(pos) - h, "threshold": float(t), "tp": tp, "fp": fp, "lower_bound_95": lb}
-        print(res); json.dump(res, open(R + f"audit_worst_{mode}.json", "w"), indent=1); sys.exit()
+        res = {"mode": mode, "n_base": N_BASE, "claimed": EPS, "runs_per_arm": len(pos), "evaluation_runs": len(pos) - h, "threshold": float(t), "tp": tp, "fp": fp, "lower_bound_95": lb}
+        print(res); json.dump(res, open(R + f"audit_worst_{mode}{SFX}.json", "w"), indent=1); sys.exit()
     N, mode, part = int(sys.argv[1]), sys.argv[2], int(sys.argv[3]); half = N // 2; idx = range(part * half, (part + 1) * half)
     P = [trial(1, 7 * 10 ** 6 + i, mode) for i in idx]; Q = [trial(0, 8 * 10 ** 6 + i, mode) for i in idx]
-    np.savez(R + f"audit_worst_{mode}_p{part}.npz", pos=np.array(P), neg=np.array(Q)); print("part done", mode, part, flush=True)
+    np.savez(R + f"audit_worst_{mode}{SFX}_p{part}.npz", pos=np.array(P), neg=np.array(Q)); print("part done", mode, part, flush=True)
