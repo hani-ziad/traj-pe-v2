@@ -28,7 +28,7 @@ Every change to `PREREGISTRATION.md` after tag `prereg-v1` is listed here, with 
 - `scripts/audit_lr.py`: worst-case audit with the exact log-likelihood-ratio statistic and 20,000 runs per arm.
 
 ## Author line (21 Dec 2026)
-- `PREREGISTRATION.md` is identical to the file at tag `prereg-v1` (`git diff prereg-v1 -- PREREGISTRATION.md` is empty). Its author line names Muhammad Wannous; he is not an author of the manuscript, and Lama Al Lbaisi, who is, is not named in the plan. The manuscript's authors are Hani AbuSharkh, Azmi Alazzam, Asem Omari, Ghassan Malkawi and Lama Al Lbaisi.
+- `PREREGISTRATION.md` is identical to the file at tag `prereg-v1` (`git diff prereg-v1 -- PREREGISTRATION.md` is empty). Its author line names Muhammad Wannous; he is not an author of the manuscript, and Lama Al lbaisi, who is, is not named in the plan. The manuscript's authors are Hani AbuSharkh, Azmi Alazzam, Asem Omari, Ghassan Malkawi and Lama Al lbaisi.
 
 ## Third review round (21 Dec 2026), exploratory
 - `scripts/dpvae_diagnostic.py`: why the DP-VAE's error rises with epsilon (Stockholm, 3 seeds; spread of released points, errors against training days, non-private version).
