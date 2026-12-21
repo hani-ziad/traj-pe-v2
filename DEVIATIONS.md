@@ -21,3 +21,8 @@ Every change to `PREREGISTRATION.md` after tag `prereg-v1` is listed here, with 
 ## After the second review round (21 Dec 2026), exploratory
 - `prior:hiddenshift:<f>` / `prioronly:hiddenshift:<f>` (hidden prior moved 12 km off centre), `prior:uniform` / `prioronly:uniform` (no model), `puredp`, worst-case audit at 800 people (`AUDIT_N=800`), `scripts/geo_validity.py` (land/water, `global-land-mask`).
 - Bug fixed: `summarize.py` had merged the extra-split comparator runs (`baselines_splitK.json`) into the frozen-split cells of the appendix tables of the second draft. The main tables and `analyze_primary.py` read the frozen-split files directly and were not affected.
+
+## After revision 2 (21 Dec 2026), exploratory
+- Two more secondary baselines, not in the plan: `deep` group in `scripts/run_baselines.py` = DP-VAE (our DP-SGD autoencoder, v1 model) and DPTraj-PM (v1 Linux port, default grid 6, cell jitter, resampled to n_out).
+- `landaware` arm of `scripts/run_trajpe.py`: edits that put a point on water are redrawn (public land mask). Water shares in `scripts/geo_validity_land.py`.
+- `scripts/audit_lr.py`: worst-case audit with the exact log-likelihood-ratio statistic and 20,000 runs per arm.

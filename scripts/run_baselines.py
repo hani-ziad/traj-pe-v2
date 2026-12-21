@@ -11,7 +11,7 @@ OUT = f"/home/claude/traj-pe-v2/results/baselines_{group}.json"
 res = json.load(open(OUT)) if os.path.exists(OUT) else {}
 def save(): json.dump(res, open(OUT + ".tmp", "w")); os.replace(OUT + ".tmp", OUT)
 SPLIT = int(group[5:]) if group.startswith("split") else None      # splitK: comparator only, person split seed 20261221 + K (exploratory)
-METHODS = {"pt": ["PrivTrace_fixedL1", "PrivTrace_default", "PrivTrace_tuned"], "other": ["AdaTrace", "DPMarkov", "LDPTrace"]}.get(group, ["PrivTrace_fixedL1"])
+METHODS = {"pt": ["PrivTrace_fixedL1", "PrivTrace_default", "PrivTrace_tuned"], "other": ["AdaTrace", "DPMarkov", "LDPTrace"], "deep": ["DPVAE", "DPTrajPM"]}.get(group, ["PrivTrace_fixedL1"])
 for e in EPS:
     for s in range(10):
         for ds in DSETS:
@@ -34,9 +34,11 @@ for e in EPS:
                     elif m == "AdaTrace": syn = B.adatrace(xy, e_m, n_out, rng)
                     elif m == "LDPTrace": syn = B.ldptrace(xy, e, n_out, 2027000 + s, rng)   # local DP: own model, full eps
                     elif m == "DPMarkov": syn = B.dp_markov(one, e_m, n_out, rng)
+                    elif m == "DPVAE": syn = B.dp_vae(one, e_m, n_out, 2027000 + s)
+                    elif m == "DPTrajPM": syn = B.dptraj_pm(xy, e_m, n_out, 2027000 + s, rng)
                     syn = [np.c_[t[:, :2], t[:, 2] if t.shape[1] > 2 else np.full(len(t), 12.0)] for t in syn if len(t) >= 1]
                     r = M.primary(R, syn); r.update(M.secondary(R, syn))
-                    if all(t.shape[1] == 3 for t in syn) and m != "DPMarkov": r["hour_jsd"] = None    # no times written
+                    if all(t.shape[1] == 3 for t in syn) and m not in ("DPMarkov", "DPVAE"): r["hour_jsd"] = None    # no times written
                     r.update(n_hat=n_hat, n_out=len(syn), sec=time.time() - t0)
                 except Exception as ex:
                     r = {"error": repr(ex)[-300:]}; traceback.print_exc()

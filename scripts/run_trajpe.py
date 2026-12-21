@@ -11,6 +11,8 @@ ARM: primary            union of the three families' named rep1 priors (the conf
      nodata:<spec>        Traj-PE on that prior with the private days replaced by uniform random days (revision 1)
      splitK               primary arm on person split K (seed 20261221 + K), exploratory (revision 1)
      forceT1              primary arm with one vote round forced (ablation of the small-signal switch, revision 1)
+     landaware            primary arm, but an edit that puts a point on water (public 1 km land mask) is redrawn, up to
+                          10 tries, else the day is kept unedited (post-review variant, exploratory; public data only)
      prior:<spec>         Traj-PE on any prior spec, incl. hiddenshift:<f> (hidden prior moved 12 km off centre) and uniform (no model) (revision 2)
      puredp               primary prior, pure eps-DP variant with Laplace votes (revision 2)
 10 runs (seeds 2027000-2027009) per dataset x eps; resumable. Results: results/trajpe_<ARM>.json"""
@@ -43,7 +45,7 @@ def prior_spec(spec, ds):
 def prior_for(ds):
     for pre in ("prioronly:", "prioronly_raw:", "nodata:", "prior:"):
         if arm.startswith(pre): return prior_spec(arm[len(pre):], ds)
-    if arm in ("primary", "prioronly", "oneday", "forceT1", "puredp") or arm.startswith("split"): return PR.primary(ds)
+    if arm in ("primary", "prioronly", "oneday", "forceT1", "puredp", "landaware") or arm.startswith("split"): return PR.primary(ds)
     if arm.startswith("fam:"): _, f, r = arm.split(":"); return PR.load(f, ds, "named", int(r))[0]
     if arm.startswith("hidden:"): return PR.load(arm.split(":")[1], ds, "hidden", 1)[0]
     if arm == "swap":
@@ -53,6 +55,20 @@ def prior_for(ds):
     return None
 if arm in ("prioronly", "floor") or arm.startswith("prioronly"): EPS = [0.0]
 SPLIT = int(arm[5:]) if arm.startswith("split") else None     # splitK: person split with seed 20261221 + K (exploratory)
+CUR = {}
+if arm == "landaware":
+    import math
+    from global_land_mask import globe
+    _vary = TP.vary
+    def _onland(t):
+        lat0, lon0 = PR.CENTRE[CUR["ds"]]; lat = lat0 + t[:, 1] / 111.2; lon = lon0 + t[:, 0] / (111.2 * math.cos(math.radians(lat0)))
+        return bool(globe.is_land(lat, lon).all())
+    def _vary_land(t, rng, s_km, s_h):
+        for _ in range(10):
+            v = _vary(t, rng, s_km, s_h)
+            if _onland(v): return v
+        return t.copy()
+    TP.vary = _vary_land
 if arm == "forceT1": TP.small_signal = lambda n_hat, ev, delta=TP.DELTA, thr=150: (1, int(np.clip(n_hat / TP.sigma_for(ev, delta, 1), 50, TP.ncand(n_hat))))
 for e in EPS:
     for s in range(10):
@@ -65,7 +81,7 @@ for e in EPS:
                 pv = set(np.array(ppl)[g2.permutation(len(ppl))[: len(ppl) // 2]].tolist()); sp = np.array(["private" if u in pv else "reference" for u in d["uid"]])
             P = [t for t, x in zip(d["trajs"], sp) if x == "private"]; U = [u for u, x in zip(d["uid"], sp) if x == "private"]
             R = [t for t, x in zip(d["trajs"], sp) if x == "reference"]
-            t0 = time.time(); rng = np.random.default_rng([2027000 + s, 1])
+            t0 = time.time(); rng = np.random.default_rng([2027000 + s, 1]); CUR["ds"] = ds
             try:
                 if arm == "floor": syn, info = P, {}
                 else:

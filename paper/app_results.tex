@@ -1,5 +1,5 @@
 \section[\appendixname~\thesection]{All Results at $\varepsilon = 1$}\label{app:all}
-\begin{table}[H]\caption{Density / trip error at $\varepsilon = 1$ (geometric means of 10 runs; references without budget in italics).\label{tab:all}}\centering\scriptsize
+\begin{table}[H]\caption{Density / trip error at $\varepsilon = 1$ (geometric means of 10 runs; references without budget in italics; $^\dagger$ added after the second review round, exploratory).\label{tab:all}}\centering\scriptsize
 \begin{tabular}{lccccc}\toprule
 Method & Sto & Aus & SF & LA & Bei \\ \midrule
 Traj-PE (primary prior) & 0.101 / 0.304 & 0.120 / 0.408 & 0.245 / 0.605 & 0.243 / 0.787 & 0.285 / 0.732 \\
@@ -13,5 +13,8 @@ PrivTrace, tuned & 0.209 / 0.539 & 0.273 / 0.618 & 0.591 / 0.969 & 0.395 / 0.950
 AdaTrace & 0.400 / 0.788 & 0.403 / 0.761 & 0.523 / 0.940 & 0.378 / 0.963 & 0.554 / 0.992 \\
 DP Markov & 0.232 / 0.591 & 0.326 / 0.690 & 0.459 / 0.894 & 0.391 / 0.972 & 0.604 / 0.993 \\
 LDPTrace (local DP) & 0.531 / 0.854 & 0.590 / 0.889 & 0.627 / 0.932 & 0.544 / 0.944 & 0.653 / 0.980 \\
+DP-VAE (DP-SGD)$^\dagger$ & 0.276 / 0.446 & 0.410 / 0.623 & 0.466 / 0.697 & 0.806 / 0.965 & 0.712 / 0.992 \\
+DPTraj-PM$^\dagger$ & 0.367 / 0.671 & 0.398 / 0.718 & 0.563 / 0.878 & 0.385 / 0.873 & 0.609 / 0.901 \\
+Traj-PE, land-aware edits$^\dagger$ & 0.094 / 0.301 & 0.120 / 0.408 & 0.165 / 0.535 & 0.235 / 0.782 & 0.285 / 0.732 \\
 \textit{Sampling reference} & 0.013 / 0.117 & 0.009 / 0.112 & 0.052 / 0.245 & 0.125 / 0.508 & 0.093 / 0.423 \\
 \bottomrule\end{tabular}\end{table}

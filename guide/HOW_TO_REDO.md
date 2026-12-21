@@ -55,3 +55,9 @@ Audit: `python3 scripts/audit.py 3000 1 0` and `python3 scripts/audit.py 3000 1 
 - `AUDIT_N=800 python3 scripts/audit_worst.py 4000 ok 0` / `... 1`, then `AUDIT_N=800 python3 scripts/audit_worst.py merge ok` (0.18).
 - `pip install global-land-mask`, then `python3 scripts/geo_validity.py`.
 - `python3 scripts/summarize.py && python3 scripts/make_results_table.py && python3 scripts/make_appendix_tables.py` rebuild every table.
+
+## 13. Analyses added after revision 2 (exploratory)
+- `python3 scripts/run_baselines.py deep 1 0.5 2 4` (DP-VAE needs `pip install torch opacus`; DPTraj-PM needs v1's build in `/home/claude/trajpe/ext/dptraj_build`).
+- `python3 scripts/run_trajpe.py landaware 1`, then `python3 scripts/geo_validity_land.py`.
+- `python3 scripts/audit_lr.py 20000 ok 0` and `... 1` (about an hour each), then `python3 scripts/audit_lr.py merge ok`.
+- Rebuild tables as in step 12.

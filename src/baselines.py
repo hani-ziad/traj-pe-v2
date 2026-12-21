@@ -69,3 +69,63 @@ def dp_markov(inp_timed, eps, n_out, rng):
 def noisy_size(n_people, eps, rng):
     n_hat = max(100, int(round(n_people + rng.laplace(0, 1 / (0.05 * eps)))))
     return n_hat, min(n_hat, 5000), 0.95 * eps
+
+# ---- added after the second review round (exploratory secondary baselines, not in the plan) ----
+DPT_BIN = f"{V1}/ext/dptraj_build/dptraj"; DPT_W = "/home/claude/v2/dptraj_run"
+
+def dptraj_pm(inp, eps, n_out, seed, rng, grid=6):
+    """DPTraj-PM (Wang & Kankanhalli 2024, github.com/wnn5/DP-PrefixTreeMarkov), v1's Linux port, default settings
+    (grid 6, maxLevel 3, epsPro 0.6). Points are cell centres; each is spread uniformly inside its cell (post-processing)."""
+    os.makedirs(DPT_W + "/temp", exist_ok=True)
+    with open(DPT_W + "/ori.txt", "w") as f:
+        for i, t in enumerate(inp): f.write(f"#{i}:\n>0:" + "".join(f"{p[0]/100+100:.6f},{p[1]/100+40:.6f};" for p in t) + "\n")
+    open(DPT_W + "/boundary.txt", "w").write("%.6f %.6f %.6f %.6f" % (100 - 0.3001, 100 + 0.3001, 40 - 0.3001, 40 + 0.3001))
+    out = DPT_W + "/out.txt"
+    if os.path.exists(out): os.remove(out)
+    r = subprocess.run([DPT_BIN, DPT_W, str(eps), str(grid), out, str(seed)], capture_output=True, text=True, timeout=3600)
+    if r.returncode or not os.path.exists(out): raise RuntimeError((r.stderr or r.stdout)[-400:])
+    T = []
+    for line in open(out):
+        if line[:1] == ">":
+            v = [float(x) for x in re.split("[,;]+", line[3:].strip()) if x]
+            if len(v) >= 2: a = np.array(v).reshape(-1, 2); T.append(np.c_[(a[:, 0] - 100) * 100, (a[:, 1] - 40) * 100])
+    h = 30.0 / grid; T = [np.clip(t + rng.uniform(-h, h, t.shape), -30, 30) for t in T]
+    return [T[i] for i in rng.choice(len(T), size=n_out, replace=len(T) < n_out)]   # it writes about one day per input day; resampled to n_out (post-processing)
+
+def dp_vae(inp_timed, eps, n_out, seed, epochs=30, bs=256, K=8):
+    """Deep generative baseline: a small VAE trained with DP-SGD (Opacus, RDP accountant, delta 1e-5, clip 1.0),
+    v1's model. One day per person, so example-level DP is person-level DP. Each day -> K points resampled along it
+    (x/30, y/30, hour/24) + length/12; decoded days get 3-12 stops."""
+    import torch, torch.nn as nn
+    from opacus import PrivacyEngine
+    torch.set_num_threads(1); torch.manual_seed(seed)
+    def feat(t):
+        idx = np.linspace(0, len(t) - 1, K); lo = np.floor(idx).astype(int); hi = np.minimum(lo + 1, len(t) - 1); w = (idx - lo)[:, None]
+        r = t[lo] * (1 - w) + t[hi] * w
+        return np.r_[r[:, 0] / 30, r[:, 1] / 30, r[:, 2] / 24, min(len(t), 24) / 12]
+    X = np.array([feat(t) for t in inp_timed], np.float32); d = X.shape[1]; z = 8; hdim = 128
+    class VAE(nn.Module):
+        def __init__(s):
+            super().__init__()
+            s.enc = nn.Sequential(nn.Linear(d, hdim), nn.ReLU(), nn.Linear(hdim, hdim), nn.ReLU(), nn.Linear(hdim, 2 * z))
+            s.dec = nn.Sequential(nn.Linear(z, hdim), nn.ReLU(), nn.Linear(hdim, hdim), nn.ReLU(), nn.Linear(hdim, d))
+        def forward(s, x):
+            mu, lv = s.enc(x).chunk(2, -1); return s.dec(mu + torch.randn_like(mu) * (0.5 * lv).exp()), mu, lv
+    m = VAE(); opt = torch.optim.Adam(m.parameters(), 1e-3)
+    dl = torch.utils.data.DataLoader(torch.utils.data.TensorDataset(torch.tensor(X)), batch_size=bs, shuffle=True)
+    pe_ = PrivacyEngine(accountant="rdp")
+    m, opt, dl = pe_.make_private_with_epsilon(module=m, optimizer=opt, data_loader=dl, target_epsilon=eps, target_delta=1e-5, epochs=epochs, max_grad_norm=1.0)
+    for _ in range(epochs):
+        for (x,) in dl:
+            if len(x) == 0: continue
+            rec, mu, lv = m(x)
+            loss = ((rec - x) ** 2).sum(1).mean() * 10 + (-0.5 * (1 + lv - mu ** 2 - lv.exp()).sum(1)).mean()
+            opt.zero_grad(); loss.backward(); opt.step()
+    assert pe_.get_epsilon(1e-5) <= eps + 1e-6
+    with torch.no_grad(): G = m._module.dec(torch.randn(n_out, z)).numpy()
+    out = []
+    for x in G:
+        xs, ys = np.clip(x[:K] * 30, -30, 30), np.clip(x[K:2 * K] * 30, -30, 30); hs = np.sort(np.clip(x[2 * K:3 * K] * 24, 0, 23.99))
+        L = int(np.clip(round(x[-1] * 12), 3, 12)); s = np.linspace(0, K - 1, L)
+        out.append(np.c_[np.interp(s, np.arange(K), xs), np.interp(s, np.arange(K), ys), np.interp(s, np.arange(K), hs)])
+    return out

@@ -5,7 +5,8 @@
   "trajpe": 0.025852112450792924,
   "prior": 0.036468039545550966,
   "privtrace": 0.09943668509487391,
-  "adatrace": 0.16257054042991245
+  "adatrace": 0.16257054042991245,
+  "trajpe_landaware": 0.0
  },
  "austin": {
   "reference": 0.0,
@@ -13,7 +14,8 @@
   "trajpe": 0.0,
   "prior": 0.0,
   "privtrace": 0.0,
-  "adatrace": 0.0
+  "adatrace": 0.0,
+  "trajpe_landaware": 0.0
  },
  "sf": {
   "reference": 0.0050839069600036035,
@@ -21,7 +23,8 @@
   "trajpe": 0.21909663173035765,
   "prior": 0.05493088837546112,
   "privtrace": 0.4966671978620624,
-  "adatrace": 0.3958387632352336
+  "adatrace": 0.3958387632352336,
+  "trajpe_landaware": 0.0
  },
  "la": {
   "reference": 0.0025704447354382154,
@@ -29,7 +32,8 @@
   "trajpe": 0.03695888517224177,
   "prior": 0.027232151526829635,
   "privtrace": 0.09355922752146761,
-  "adatrace": 0.06523226440221348
+  "adatrace": 0.06523226440221348,
+  "trajpe_landaware": 0.0022753128555176305
  },
  "beijing": {
   "reference": 0.0,
@@ -37,6 +41,7 @@
   "trajpe": 0.0,
   "prior": 0.0,
   "privtrace": 0.0,
-  "adatrace": 0.0
+  "adatrace": 0.0,
+  "trajpe_landaware": 0.0
  }
 }

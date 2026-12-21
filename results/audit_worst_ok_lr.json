@@ -1,0 +1,12 @@
+{
+ "mode": "ok",
+ "statistic": "exact log-likelihood ratio",
+ "n_base": 2500,
+ "claimed": 1.0,
+ "runs_per_arm": 20000,
+ "evaluation_runs": 10000,
+ "threshold": 0.5831330328220193,
+ "tp": 149,
+ "fp": 69,
+ "lower_bound_95": 0.3681733362700497
+}

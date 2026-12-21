@@ -34,3 +34,8 @@ All of this is written up honestly in the paper; nothing was hidden or changed a
 - Even with no AI at all (random starting days), Traj-PE beats PrivTrace in the two big cities. So there the private voting itself is the main reason it wins; the AI adds a bit more. In the small cities the AI does almost all the work.
 - Moving the AI's days 12 km away from the city centre does not fool the big-city result: voting still finds the right places.
 - About a fifth of Traj-PE's points in San Francisco land in the bay, because the small random moves ignore the coastline. That is a real weakness we report.
+
+## After revision 2
+- We added two more competitors: a small neural network trained with privacy (DP-VAE) and DPTraj-PM. Traj-PE beats both in every city.
+- If the small random moves are not allowed to land in water (using a free public land map, no privacy cost), the water problem disappears and San Francisco gets clearly better. This was tried after the reviews, so it is an extra, not the tested method.
+- Why stolen memory can't explain the big-city win: it still wins there when the AI is not told the city, its days are moved away from the centre, they come from another city, or are random. None of those can contain real records of the city.
