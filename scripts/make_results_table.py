@@ -5,7 +5,7 @@ DS = ["stockholm", "austin", "sf", "la", "beijing"]; names = {"stockholm": "Sto"
 rows = [("Traj-PE (primary prior)", "TrajPE:primary"), ("Prior only, no data", "TrajPE:prioronly"), ("Traj-PE, hidden-name prior (Claude)", "TrajPE:hidden_claude"),
         ("Traj-PE, other city's prior", "TrajPE:swap"), ("Traj-PE, one day per person", "TrajPE:oneday"), ("PrivTrace, fixed $L_1 = 4$ (comparator)", "PrivTrace_fixedL1"),
         ("PrivTrace, default", "PrivTrace_default"), ("PrivTrace, tuned", "PrivTrace_tuned"), ("AdaTrace", "AdaTrace"), ("DP Markov", "DPMarkov"),
-        ("LDPTrace (local DP)", "LDPTrace"), ("Noise floor", "TrajPE:floor")]
+        ("LDPTrace (local DP)", "LDPTrace"), ("Sampling reference", "TrajPE:floor")]
 out = ["\\section[\\appendixname~\\thesection]{All Results at $\\varepsilon = 1$}\\label{app:all}",
        "\\begin{table}[H]\\caption{Density / trip error at $\\varepsilon = 1$ (geometric means of 10 runs; references without budget in italics).\\label{tab:all}}\\centering\\scriptsize",
        "\\begin{tabular}{l" + "c" * 5 + "}\\toprule", "Method & " + " & ".join(names[d] for d in DS) + " \\\\ \\midrule"]

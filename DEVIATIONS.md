@@ -17,3 +17,7 @@ Every change to `PREREGISTRATION.md` after tag `prereg-v1` is listed here, with 
 
 ## Exploratory analyses added after the first review round (21 Dec 2026), not part of the plan
 - Every prior scored alone (`prioronly:*`, `prioronly_raw:*`), Traj-PE with random days in place of the private half (`nodata:*`), one round forced (`forceT1`), five more person splits (`split1`..`split5`, Traj-PE and the comparator), the memorisation checks on all three draws, a worst-case audit with two positive controls (`scripts/audit_worst.py`), DP-STTS on raw one-minute GeoLife traces (`scripts/beijing_raw_days.py`; it fails as before). One PrivTrace run of split 5 (Beijing) hung once and ran on the second try.
+
+## After the second review round (21 Dec 2026), exploratory
+- `prior:hiddenshift:<f>` / `prioronly:hiddenshift:<f>` (hidden prior moved 12 km off centre), `prior:uniform` / `prioronly:uniform` (no model), `puredp`, worst-case audit at 800 people (`AUDIT_N=800`), `scripts/geo_validity.py` (land/water, `global-land-mask`).
+- Bug fixed: `summarize.py` had merged the extra-split comparator runs (`baselines_splitK.json`) into the frozen-split cells of the appendix tables of the second draft. The main tables and `analyze_primary.py` read the frozen-split files directly and were not affected.

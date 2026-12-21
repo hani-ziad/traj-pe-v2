@@ -1,0 +1,11 @@
+{
+ "mode": "ok",
+ "n_base": 800,
+ "claimed": 1.0,
+ "runs_per_arm": 4000,
+ "evaluation_runs": 2000,
+ "threshold": 0.5906166153123467,
+ "tp": 763,
+ "fp": 563,
+ "lower_bound_95": 0.1768209686927618
+}

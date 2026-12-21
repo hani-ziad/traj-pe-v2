@@ -29,3 +29,8 @@ All of this is written up honestly in the paper; nothing was hidden or changed a
 - We repeated the main comparison on five more random ways of splitting the people: Traj-PE won every time.
 - We tested the privacy audit by breaking the method on purpose: with 10 times too little noise the audit catches it; with half the noise it does not. So the audit only catches big mistakes.
 - The two missing competitors still could not be run as published (one needs data at every time step; the other's public code copies the start of real trips when it generates).
+
+## After the second reviews
+- Even with no AI at all (random starting days), Traj-PE beats PrivTrace in the two big cities. So there the private voting itself is the main reason it wins; the AI adds a bit more. In the small cities the AI does almost all the work.
+- Moving the AI's days 12 km away from the city centre does not fool the big-city result: voting still finds the right places.
+- About a fifth of Traj-PE's points in San Francisco land in the bay, because the small random moves ignore the coastline. That is a real weakness we report.

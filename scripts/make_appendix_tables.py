@@ -27,6 +27,9 @@ for f in ("claude", "gemini", "deepseek"):
 for f in ("claude", "gemini", "deepseek"):
     rows.append((f"{f.capitalize()}, hidden name", f"TrajPE:hidden_{f}", f"TrajPE:prioronly_hidden_{f}", "TrajPE:nodata_hidden_claude" if f == "claude" else None))
 rows.append(("Other city's prior", "TrajPE:swap", "TrajPE:prioronly_swap", None))
+for f in ("claude", "gemini"):
+    rows.append((f"{f.capitalize()}, hidden, moved 12 km", f"TrajPE:prior_hiddenshift_{f}", f"TrajPE:prioronly_hiddenshift_{f}", None))
+rows.append(("Uniform random days (no model)", "TrajPE:prior_uniform", "TrajPE:prioronly_uniform", None))
 L = ["\\section[\\appendixname~\\thesection]{Every Prior}\\label{app:priors}",
      "\\begin{table}[H]\\caption{Density / trip error at $\\varepsilon = 1$ for every prior: Traj-PE's release (V), the prior alone with the light edit and no data (P) and Traj-PE run on uniform random days in place of the private half (U, data-independent control). Geometric means of 10 runs.\\label{tab:priors}}\\centering\\scriptsize",
      "\\begin{tabular}{ll" + "c" * 5 + "}\\toprule", "Prior & & " + " & ".join(NM[d] for d in DS) + " \\\\ \\midrule"]
@@ -52,3 +55,35 @@ for m, lab in names.items():
     L.append(lab + " & " + " & ".join(cells) + " \\\\")
 L += ["\\bottomrule\\end{tabular}\\end{table}"]
 open(P + "app_secondary.tex", "w").write("\n".join(L) + "\n"); print("ok")
+# 4. raw secondary values and dispersion (revision 2)
+import numpy as np, os
+R = "/home/claude/traj-pe-v2/results/"
+lab2 = dict(names); lab2["hour_jsd"] = "hour error"
+L = ["\\section[\\appendixname~\\thesection]{Secondary Values and Dispersion}\\label{app:raw}",
+     "\\begin{table}[H]\\caption{Secondary outcomes at $\\varepsilon = 1$: Traj-PE / prior alone / comparator (geometric means of 10 runs for errors, means for F1, recall and accuracy; -- where a method writes no times).\\label{tab:raw}}\\centering\\tiny",
+     "\\begin{tabular}{l" + "c" * 5 + "}\\toprule", "Outcome & " + " & ".join(NM[d] for d in DS) + " \\\\ \\midrule"]
+for m in list(names) + ["hour_jsd"]:
+    cells = []
+    for d in DS:
+        vals = []
+        for k, e in (("TrajPE:primary", "eps1"), ("TrajPE:prioronly", "eps0"), ("PrivTrace_fixedL1", "eps1")):
+            v = t.get(f"{k}|{d}|{e}", {}).get(m); vals.append("--" if v is None else f"{v:.2f}")
+        cells.append(" / ".join(vals))
+    L.append(lab2[m] + " & " + " & ".join(cells) + " \\\\")
+L += ["\\bottomrule\\end{tabular}\\end{table}"]
+def runs(f, ds, m, e, met):
+    d = json.load(open(R + f)); return np.array([v[met] for k, v in d.items() if k.startswith(ds + "|") and f"|eps{e}|" in k and (m is None or f"|{m}|" in k) and met in v])
+sp = json.load(open(R + "splits_analysis.json"))
+L += ["\\begin{table}[H]\\caption{Dispersion at $\\varepsilon = 1$: standard deviation over the 10 runs of the frozen split (Traj-PE / comparator) and range of the split-level geometric means over the six splits (Traj-PE).\\label{tab:sd}}\\centering\\scriptsize",
+      "\\begin{tabular}{l" + "c" * 5 + "}\\toprule", " & " + " & ".join(NM[d] for d in DS) + " \\\\ \\midrule"]
+for met, lab in (("density_jsd", "density"), ("trip_jsd", "trip")):
+    L.append(f"SD of {lab} error & " + " & ".join(f"{runs('trajpe_primary.json', d, None, '1', met).std(ddof=1):.3f} / {runs('baselines_pt.json', d, 'PrivTrace_fixedL1', '1', met).std(ddof=1):.3f}" for d in DS) + " \\\\")
+    rng_ = []
+    for d in DS:
+        gms = []
+        for K in range(6):
+            f = "trajpe_primary.json" if K == 0 else f"trajpe_split{K}.json"; x = runs(f, d, None, "1", met); gms.append(float(np.exp(np.log(x).mean())))
+        rng_.append(f"{min(gms):.3f}--{max(gms):.3f}")
+    L.append(f"{lab.capitalize()} error over splits & " + " & ".join(rng_) + " \\\\")
+L += ["\\bottomrule\\end{tabular}\\end{table}"]
+open(P + "app_raw.tex", "w").write("\n".join(L) + "\n"); print("raw ok")

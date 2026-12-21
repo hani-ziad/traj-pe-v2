@@ -6,6 +6,6 @@ Please give: (a) a recommendation (accept / minor / major / reject) with confide
 === MANUSCRIPT ===
 """
 txt = head + open(P + "abstract.tex").read() + "\n" + open(P + "body.tex").read()
-for f in ("app_prompts", "app_prereg", "app_dev", "app_results", "app_eps", "app_priors", "app_secondary"): txt += "\n" + open(P + f + ".tex").read()
+for f in ("app_prompts", "app_prereg", "app_dev", "app_results", "app_eps", "app_priors", "app_secondary", "app_raw"): txt += "\n" + open(P + f + ".tex").read()
 txt = txt.replace("\\input{fig_maps_v2}", "[Figure 1: density maps of one run in Stockholm and Los Angeles: reference half, Traj-PE, prior alone, PrivTrace; generated from results/maps_v2.json]")
 open(P + "REVIEW_INPUT_v2.txt", "w").write(txt); print(len(txt), "chars")

@@ -49,3 +49,9 @@ Audit: `python3 scripts/audit.py 3000 1 0` and `python3 scripts/audit.py 3000 1 
 - Worst-case audit and positive controls: `python3 scripts/audit_worst.py 4000 ok 0` / `... 1`, the same with `2000 bug` and `2000 bug10`, then `merge ok|bug|bug10`. Results: 0.08 (ok), 0.26 (noise halved), 3.56 (noise / 10).
 - Maps: `python3 scripts/make_maps.py`; appendix tables: `python3 scripts/make_appendix_tables.py`.
 - GitHub's server log that dates the frozen plan: `results/github_activity_log.json`, `results/github_releases.json`.
+
+## 12. Analyses added after the second review round (exploratory)
+- `python3 scripts/run_trajpe.py prioronly:hiddenshift:claude` (and `gemini`, `uniform`), `prior:hiddenshift:claude 1` (and `gemini`, `uniform`), `puredp 1`.
+- `AUDIT_N=800 python3 scripts/audit_worst.py 4000 ok 0` / `... 1`, then `AUDIT_N=800 python3 scripts/audit_worst.py merge ok` (0.18).
+- `pip install global-land-mask`, then `python3 scripts/geo_validity.py`.
+- `python3 scripts/summarize.py && python3 scripts/make_results_table.py && python3 scripts/make_appendix_tables.py` rebuild every table.
