@@ -51,3 +51,7 @@ Corrections: range queries, family claim, LA ε = 2 near-tie (AdaTrace and DP Ma
 ## Round 3 (21 Dec 2026): independent reviewer agent (Gemini not reachable: PC offline; Elicit quota used up)
 Verdict: major revision, confidence 4/5. 60+ numbers checked against results files; all matched except three (post hoc best-baseline trip range after adding DP-VAE/DPTraj-PM; Stockholm families max 0.104; prior hour error 0.078-0.115), now fixed. Overclaims fixed: Beijing priors not flagged; "strongest PrivTrace setting"; "did not depend on the choice of comparison"; "does not rest on one model".
 Remaining (not fixed): prior alone beats Traj-PE on density in 4/5 cities and is not a tested hypothesis; comparator near the floor in small cities, no prior-using baseline; fairness asymmetry and memorisation; utility falls with more budget in LA/SF; small n and 3 km grid; weak audit (0.37); self-registered protocol and many exploratory analyses.
+
+## Rounds A and B after reframing for Applied Sciences (21 Dec 2026, reviewer agents)
+- A: major revision (framing, mentions of earlier reviews, unfindable earlier study, abstract overclaims, authorship trace in PREREGISTRATION.md). Fixed except the authorship trace, which needs Hani (frozen file lists four colleagues).
+- B: minor revision, 4/5; 10 number sets checked, all match. Fixes applied: LDPTrace count wording, tag date (20 Dec 20:27 UTC), near-tie wording, repeated LA text, edit definition, abstract wording and exploratory label, appendix history removed. Open: make the prereg-v1 tag/reviewer link available.

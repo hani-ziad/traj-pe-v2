@@ -39,3 +39,8 @@ All of this is written up honestly in the paper; nothing was hidden or changed a
 - We added two more competitors: a small neural network trained with privacy (DP-VAE) and DPTraj-PM. Traj-PE beats both in every city.
 - If the small random moves are not allowed to land in water (using a free public land map, no privacy cost), the water problem disappears and San Francisco gets clearly better. This was tried after the reviews, so it is an extra, not the tested method.
 - Why stolen memory can't explain the big-city win: it still wins there when the AI is not told the city, its days are moved away from the centre, they come from another city, or are random. None of those can contain real records of the city.
+
+## Target journal and framing (21 Dec 2026)
+- Now aimed at MDPI Applied Sciences (Q2), sole author: Hani AbuSharkh.
+- New title: "Is the Language Model Doing the Work? A Frozen-Protocol Test of LLM-Seeded Private Evolution for Trajectory Data".
+- The main message: Traj-PE beats the other private generators, but the AI's days alone are already very good, so AI-seeded private methods must always be compared with the AI alone.
