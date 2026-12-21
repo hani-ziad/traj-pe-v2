@@ -78,5 +78,5 @@ Audit: `python3 scripts/audit.py 3000 1 0` and `python3 scripts/audit.py 3000 1 
 - Overleaf project "Traj-PE v2 (Applied Sciences)": `paper/template_v2.tex` is uploaded as `template.tex`; the other `paper/*.tex` files keep their names. Recompile, then download the PDF and Menu → Download → Source (.zip).
 - Supplementary S1: `git archive --format=zip --prefix=S1_traj-pe-v2/ -o S1.zip HEAD -- . ':(exclude)paper/REVIEWS_v2.md' ':(exclude)paper/REVIEW_INPUT_v2.txt' ':(exclude)paper/main_local.tex'`.
 - Supplementary S2: the same `git archive` on the v1 repo, excluding `paper/` and review files.
-- Before sharing either zip, run the secret scan: `grep -rl "sk-ant\|sk-0702\|AQ\.Ab8" . --exclude-dir=.git` must print nothing.
+- Before sharing either zip, grep it for the prefixes of the API keys you used (kept outside this repository); nothing may match.
 - Submit at susy.mdpi.com, section Computing and Artificial Intelligence; cover letter, reviewers and checklist are in the Claude Doc "Applied Sciences submission: cover letter and checklist".
