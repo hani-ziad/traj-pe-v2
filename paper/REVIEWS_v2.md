@@ -47,3 +47,7 @@ Inconsistencies: range queries "every city" (Beijing n.s.); "within 0.01" (trip 
 4. Contamination cannot be excluded; state the DP claim is conditional on a fixed prior and does not cover what the model already knows; distinguish the DP release from published evaluation scores.
 5. Statistics/audit: run-level data, unadjusted vs adjusted intervals, clustered uncertainty, audit likelihood and bound code, power across noise scales.
 Corrections: range queries, family claim, LA ε = 2 near-tie (AdaTrace and DP Markov lower), best-baseline ratio for LA.
+
+## Round 3 (21 Dec 2026): independent reviewer agent (Gemini not reachable: PC offline; Elicit quota used up)
+Verdict: major revision, confidence 4/5. 60+ numbers checked against results files; all matched except three (post hoc best-baseline trip range after adding DP-VAE/DPTraj-PM; Stockholm families max 0.104; prior hour error 0.078-0.115), now fixed. Overclaims fixed: Beijing priors not flagged; "strongest PrivTrace setting"; "did not depend on the choice of comparison"; "does not rest on one model".
+Remaining (not fixed): prior alone beats Traj-PE on density in 4/5 cities and is not a tested hypothesis; comparator near the floor in small cities, no prior-using baseline; fairness asymmetry and memorisation; utility falls with more budget in LA/SF; small n and 3 km grid; weak audit (0.37); self-registered protocol and many exploratory analyses.
