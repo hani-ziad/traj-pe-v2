@@ -73,3 +73,10 @@ Audit: `python3 scripts/audit.py 3000 1 0` and `python3 scripts/audit.py 3000 1 
 
 ## 17. Corrected DP Markov baseline
 - `python3 scripts/run_baselines.py markovfix 1 0.5 2 4` (5 minutes) writes `results/baselines_markovfix.json`; `scripts/summarize.py` uses these runs and keeps the old ones under the name `DPMarkov_v1_undernoised` (not shown in the paper).
+
+## 18. Submission package (MDPI Applied Sciences)
+- Overleaf project "Traj-PE v2 (Applied Sciences)": `paper/template_v2.tex` is uploaded as `template.tex`; the other `paper/*.tex` files keep their names. Recompile, then download the PDF and Menu → Download → Source (.zip).
+- Supplementary S1: `git archive --format=zip --prefix=S1_traj-pe-v2/ -o S1.zip HEAD -- . ':(exclude)paper/REVIEWS_v2.md' ':(exclude)paper/REVIEW_INPUT_v2.txt' ':(exclude)paper/main_local.tex'`.
+- Supplementary S2: the same `git archive` on the v1 repo, excluding `paper/` and review files.
+- Before sharing either zip, run the secret scan: `grep -rl "sk-ant\|sk-0702\|AQ\.Ab8" . --exclude-dir=.git` must print nothing.
+- Submit at susy.mdpi.com, section Computing and Artificial Intelligence; cover letter, reviewers and checklist are in the Claude Doc "Applied Sciences submission: cover letter and checklist".

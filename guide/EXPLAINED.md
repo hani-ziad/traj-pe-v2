@@ -41,7 +41,7 @@ All of this is written up honestly in the paper; nothing was hidden or changed a
 - Why stolen memory can't explain the big-city win: it still wins there when the AI is not told the city, its days are moved away from the centre, they come from another city, or are random. None of those can contain real records of the city.
 
 ## Target journal and framing (21 Dec 2026)
-- Now aimed at MDPI Applied Sciences (Q2). Authors: Hani AbuSharkh (first, corresponding), Azmi Alazzam, Asem Omari, Ghassan Malkawi, Lama Al lbaisi.
+- Now aimed at MDPI Applied Sciences (Q2). Authors: Hani AbuSharkh (first, corresponding), Azmi Alazzam, Asem Omari, Ghassan Malkawi, Lama Al lbaisi. The code repository is now public, HCT pays the publishing fee, and the package (paper, source, two supplementary zips, cover letter, three suggested reviewers) is ready; only the upload is left.
 - New title: "Is the Language Model Doing the Work? A Frozen-Protocol Test of LLM-Seeded Private Evolution for Trajectory Data".
 - The main message: Traj-PE beats the other private generators, but the AI's days alone are already very good, so AI-seeded private methods must always be compared with the AI alone.
 
