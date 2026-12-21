@@ -1,7 +1,7 @@
 # Traj-PE v2 — Analysis plan (frozen before any held-out run)
 
 **Frozen:** 21 December 2026 (Asia/Dubai), by commit and tag `prereg-v1` in this repository.
-**Authors:** Hani AbuSharkh (corresponding), Azmi Alazzam, Asem Omari, Ghassan Malkawi — Higher Colleges of Technology, Al Ain, UAE.
+**Authors:** Hani Abusharkh (corresponding), Azmi Alazzam, Asem Omari, Ghassan Malkawi, Muhammad Wannous — Higher Colleges of Technology, Al Ain, UAE.
 **Predecessor:** Traj-PE v1 (private repository `hani-ziad/traj-pe`, commit `59ed484`). Everything learned there is treated as *development*; nothing in this plan may be changed after the tag. Changes go to `DEVIATIONS.md` with a date and a reason, and are reported as deviations in the paper.
 
 ## 1. Question

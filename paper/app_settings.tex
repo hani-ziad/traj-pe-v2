@@ -10,5 +10,6 @@ AdaTrace & defaults of its public code \\
 DP Markov (ours) & $12 \times 12$ grid; start cell, length, first five transitions and first six hours per person; Gaussian noise for $L_2$ sensitivity $\sqrt{13}$, one-$\sigma$ threshold; days of at least three points \\
 LDPTrace & defaults of its public code, seed varied per run \\
 DPTraj-PM & defaults of its public code (grid 6, three levels, prefix share 0.6); points spread uniformly inside their cell; output resampled to the common size \\
+PrivTrace + prior (ours, exploratory) & the comparator's release with a share of its days (one half; also one quarter and three quarters) replaced by prior days after one round of the model-free edit; no tuning \\
 DP-SGD autoencoder (ours) & variational autoencoder, latent size 8, two hidden layers of 128 units, each day as 8 timed points plus its length; Adam (learning rate $10^{-3}$), batch 256, 30 epochs, clipping norm 1, Opacus with RDP accounting; not tuned \\
 \bottomrule\end{tabular}\end{table}

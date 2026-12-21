@@ -15,5 +15,11 @@ for lab, k in rows:
         e = "eps0" if k in ("TrajPE:prioronly", "TrajPE:floor") else "eps1"; v = t.get(f"{k}|{d}|{e}")
         cells.append("--" if not v else f"{v['density_jsd']:.3f} / {v['trip_jsd']:.3f}")
     out.append((f"\\textit{{{lab}}}" if k in ("TrajPE:prioronly", "TrajPE:floor") else lab) + " & " + " & ".join(cells) + " \\\\")
+import numpy as np
+mx = json.load(open("/home/claude/traj-pe-v2/results/prior_mix.json"))
+gm = lambda ds, k, m: float(np.exp(np.mean([np.log(mx[f"{ds}|{k}|eps1|s{s}"][m]) for s in range(10)])))
+for lab, k in [("PrivTrace + named prior, 25\\% prior$^\\dagger$", "mix_primary_0.25"), ("PrivTrace + named prior, 50\\% prior$^\\dagger$", "mix_primary_0.5"), ("PrivTrace + named prior, 75\\% prior$^\\dagger$", "mix_primary_0.75"),
+               ("PrivTrace + hidden-name prior, 50\\% prior$^\\dagger$", "mix_hidden_claude_0.5")]:
+    out.append(lab + " & " + " & ".join(f"{gm(d, k, 'density_jsd'):.3f} / {gm(d, k, 'trip_jsd'):.3f}" for d in DS) + " \\\\")
 out += ["\\bottomrule\\end{tabular}\\end{table}"]
 open("/home/claude/traj-pe-v2/paper/app_results.tex", "w").write("\n".join(out) + "\n")

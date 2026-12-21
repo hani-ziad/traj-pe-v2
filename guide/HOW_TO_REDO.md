@@ -67,3 +67,6 @@ Audit: `python3 scripts/audit.py 3000 1 0` and `python3 scripts/audit.py 3000 1 
 
 ## 15. Figures and settings appendix
 - `python3 scripts/make_figs_tikz.py` writes `paper/fig_source.tex` and `paper/fig_eps.tex` from `results/summary.json`; `python3 scripts/make_maps_tikz.py` writes the maps. `paper/app_settings.tex` is written by hand.
+
+## 16. Prior-informed baseline (exploratory)
+- `python3 scripts/run_prior_mix.py` (about 15 minutes; never together with another PrivTrace job) writes `results/prior_mix.json`; `scripts/make_results_table.py` adds its rows to the appendix table.
