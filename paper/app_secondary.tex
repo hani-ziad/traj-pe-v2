@@ -1,0 +1,15 @@
+\section[\appendixname~\thesection]{Secondary Tests}\label{app:secondary}
+\begin{table}[H]\caption{The 50 secondary tests at $\varepsilon = 1$ (Traj-PE vs the comparator, two-sided Welch, on log errors for error metrics and on raw values for F1, recall and accuracy; Holm over all 50). Entry: the better method (T = Traj-PE, P = PrivTrace) and the Holm-adjusted $p$; n.s. = $p \ge 0.05$. The hour error is not tested because PrivTrace writes no times.\label{tab:secondary}}\centering\scriptsize
+\begin{tabular}{lccccc}\toprule
+Outcome & Sto & Aus & SF & LA & Bei \\ \midrule
+density, $40 \times 40$ & T 5e-15 & T 3e-16 & T 1e-13 & T 3e-13 & T 1e-7 \\
+density, shifted grid & T 1e-11 & T 1e-12 & T 8e-14 & T 2e-9 & T 4e-6 \\
+transitions & T 8e-12 & T 3e-12 & T 2e-9 & T 1e-9 & T 4e-11 \\
+range queries & T 8e-14 & T 1e-27 & T 2e-11 & T 5e-7 & n.s. \\
+trip length & T 6e-4 & T 3e-3 & T 2e-3 & T 4e-3 & n.s. \\
+diameter & T 3e-6 & T 4e-8 & T 1e-5 & n.s. & n.s. \\
+points per day & P 5e-6 & P 2e-6 & P 5e-18 & P 1e-13 & T 1e-3 \\
+frequent patterns (F1) & T 1e-10 & T 2e-9 & T 3e-12 & T 3e-9 & T 9e-8 \\
+rare-cell recall & P 1e-42 & P 1e-27 & n.s. & T 2e-4 & n.s. \\
+next-cell top-5 & T 2e-32 & T 2e-11 & T 3e-33 & T 2e-8 & T 2e-9 \\
+\bottomrule\end{tabular}\end{table}

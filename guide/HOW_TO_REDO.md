@@ -43,3 +43,9 @@ Audit: `python3 scripts/audit.py 3000 1 0` and `python3 scripts/audit.py 3000 1 
 1. `python3 scripts/summarize.py` writes `results/summary.md` and `results/summary.json` (all tables, secondary Holm family).
 2. The paper is in `paper/`: `body.tex` (text), `app_*.tex` (appendices), `refs.tex`, `template_v2.tex` (MDPI wrapper; needs the MDPI `Definitions/` folder, as in the Overleaf project "Traj-PE v2 (pre-registered, ISPRS IJGI)"). For a quick local preview without the MDPI class: `pdflatex main_local.tex` twice.
 3. Overleaf sync: the files are pasted into the Overleaf project of the same names; `template.tex` there holds `template_v2.tex`.
+
+## 11. Analyses added after the first review round (exploratory)
+- `python3 scripts/run_trajpe.py prioronly:<prior>` and `prioronly_raw:<prior>` (prior alone), `nodata:<prior> 1 2` (random days), `forceT1 1 2` (one round), `split1`..`split5 1` with `python3 scripts/run_baselines.py splitK 1`; then `python3 scripts/analyze_splits.py`.
+- Worst-case audit and positive controls: `python3 scripts/audit_worst.py 4000 ok 0` / `... 1`, the same with `2000 bug` and `2000 bug10`, then `merge ok|bug|bug10`. Results: 0.08 (ok), 0.26 (noise halved), 3.56 (noise / 10).
+- Maps: `python3 scripts/make_maps.py`; appendix tables: `python3 scripts/make_appendix_tables.py`.
+- GitHub's server log that dates the frozen plan: `results/github_activity_log.json`, `results/github_releases.json`.

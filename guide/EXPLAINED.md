@@ -23,3 +23,9 @@
 - **Two planned competitors could not be run:** DP-STTS needs data sampled at every time step, and HRNet needs a GPU and road maps we could not get.
 
 All of this is written up honestly in the paper; nothing was hidden or changed after the plan was frozen.
+
+## After the first reviews (21 December 2026)
+- We checked every AI-written set of days on its own. The ones that know the city are already good; the ones that don't (no city name, or another city's days) are much worse alone, and Traj-PE's private voting brings them up to the good level in the big cities. Voting with random fake people instead makes things worse. So the private data really do the work when the AI's picture is rough.
+- We repeated the main comparison on five more random ways of splitting the people: Traj-PE won every time.
+- We tested the privacy audit by breaking the method on purpose: with 10 times too little noise the audit catches it; with half the noise it does not. So the audit only catches big mistakes.
+- The two missing competitors still could not be run as published (one needs data at every time step; the other's public code copies the start of real trips when it generates).
