@@ -7,7 +7,7 @@ rows = [("Traj-PE (primary prior)", "TrajPE:primary"), ("Prior only, no data", "
         ("PrivTrace, default", "PrivTrace_default"), ("PrivTrace, tuned", "PrivTrace_tuned"), ("AdaTrace", "AdaTrace"), ("DP Markov", "DPMarkov"),
         ("LDPTrace (local DP)", "LDPTrace"), ("DP-VAE (DP-SGD)$^\\dagger$", "DPVAE"), ("DPTraj-PM$^\\dagger$", "DPTrajPM"), ("Traj-PE, land-aware edits$^\\dagger$", "TrajPE:landaware"), ("Sampling reference", "TrajPE:floor")]
 out = ["\\section[\\appendixname~\\thesection]{All Results at $\\varepsilon = 1$}\\label{app:all}",
-       "\\begin{table}[H]\\caption{Density / trip error at $\\varepsilon = 1$ (geometric means of 10 runs; references without budget in italics; $^\\dagger$ added after the second review round, exploratory).\\label{tab:all}}\\centering\\scriptsize",
+       "\\begin{table}[H]\\caption{Density / trip error at $\\varepsilon = 1$ (geometric means of 10 runs; references without budget in italics; $^\\dagger$ exploratory, added after the frozen plan).\\label{tab:all}}\\centering\\scriptsize",
        "\\begin{tabular}{l" + "c" * 5 + "}\\toprule", "Method & " + " & ".join(names[d] for d in DS) + " \\\\ \\midrule"]
 for lab, k in rows:
     cells = []
