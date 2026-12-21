@@ -55,3 +55,6 @@ Remaining (not fixed): prior alone beats Traj-PE on density in 4/5 cities and is
 ## Rounds A and B after reframing for Applied Sciences (21 Dec 2026, reviewer agents)
 - A: major revision (framing, mentions of earlier reviews, unfindable earlier study, abstract overclaims, authorship trace in PREREGISTRATION.md). Fixed except the authorship trace, which needs Hani (frozen file lists four colleagues).
 - B: minor revision, 4/5; 10 number sets checked, all match. Fixes applied: LDPTrace count wording, tag date (20 Dec 20:27 UTC), near-tie wording, repeated LA text, edit definition, abstract wording and exploratory label, appendix history removed. Open: make the prereg-v1 tag/reviewer link available.
+
+## Gemini (Neon, thinking High), 21 Dec 2026, Applied Sciences framing
+Minor revision, 4/5. Asked for: self-contained method (embedding, candidate init, edit, hour mapping) and metric definitions; DP-VAE error rising with eps explained; short privacy argument and the delta used in the audit bound; p-values caveat under Table 2; city-swap pairs; repository link; deviations list complete; rounding of hour error; abstract wording. All applied.
